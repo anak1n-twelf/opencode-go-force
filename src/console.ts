@@ -193,8 +193,9 @@ export function exportToStats(rows: readonly ExportRow[], range: ExportRange, no
   const people = new Set<string>()
   for (const row of rows) {
     const position = index.get(row.day)
-    if (row.userID) people.add(row.userID)
+    // Only people with usage inside the range count, as everything else here.
     if (position === undefined) continue
+    if (row.userID) people.add(row.userID)
     const key = `${row.provider}\0${row.model}`
     addRow(perDay[position]!, dailyModels[position]!, key, row)
     addRow(whole, wholeModels, key, row)

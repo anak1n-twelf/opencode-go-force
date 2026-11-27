@@ -21,6 +21,11 @@ in them.
 
 The image padding and borders are added for the README; the UI itself is not retouched.
 
+The files are SVGs with an optimized **WebP** payload embedded as a data URI. That keeps the whole set under
+300 KB instead of 2.6 MB while GitHub renders each one as a normal image. The source PNGs are not committed;
+regenerate or replace a file with any optimized PNG/WebP and update the Markdown reference if you prefer a
+standalone image.
+
 ## Demo values
 
 | Field | Value |

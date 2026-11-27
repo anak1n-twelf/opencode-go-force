@@ -1,11 +1,23 @@
 import type { OpenCodeClient, SessionStatsInfo } from "@opencode/client/promise"
 import type { Bucket } from "./report-model"
 
-/** Finished buckets never change, so each is read once per app run. The open one (ending now) is always re-read. */
-const cache = new Map<string, SessionStatsInfo>()
+/**
+ * Finished buckets never change, so each is read once per app run. The open one (ending now) is always re-read.
+ * The cache is kept per server client and keyed by time zone, so another server's or zone's numbers never show.
+ */
+let caches = new WeakMap<OpenCodeClient, Map<string, SessionStatsInfo>>()
 const SETTLED = 10 * 60_000
 
 const zone = () => Intl.DateTimeFormat().resolvedOptions().timeZone
+
+const cacheFor = (client: OpenCodeClient) => {
+  let cache = caches.get(client)
+  if (!cache) {
+    cache = new Map()
+    caches.set(client, cache)
+  }
+  return cache
+}
 
 export function rangeStats(client: OpenCodeClient, from: number, to: number, signal: AbortSignal) {
   return client.experimental.session.stats({ from, to, timezone: zone(), tools: "detail" }, { signal })
@@ -21,6 +33,8 @@ export async function bucketStats(
   signal: AbortSignal,
 ): Promise<(SessionStatsInfo | undefined)[]> {
   const results = new Array<SessionStatsInfo | undefined>(list.length)
+  const cache = cacheFor(client)
+  const timezone = zone()
   let next = 0
   const now = Date.now()
   const worker = async () => {
@@ -28,7 +42,7 @@ export async function bucketStats(
       const index = next++
       if (index >= list.length) return
       const bucket = list[index]!
-      const key = `${bucket.from}:${bucket.to}`
+      const key = `${timezone}:${bucket.from}:${bucket.to}`
       const cached = cache.get(key)
       if (cached) {
         results[index] = cached
@@ -36,7 +50,7 @@ export async function bucketStats(
       }
       try {
         const value = await client.experimental.session.stats(
-          { from: bucket.from, to: bucket.to, timezone: zone(), tools: "none" },
+          { from: bucket.from, to: bucket.to, timezone, tools: "none" },
           { signal },
         )
         results[index] = value
@@ -51,5 +65,5 @@ export async function bucketStats(
 }
 
 export function clearHistory() {
-  cache.clear()
+  caches = new WeakMap()
 }

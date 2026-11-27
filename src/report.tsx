@@ -111,7 +111,15 @@ export function UsageReport() {
 
   // The range as a whole (sessions, prompts, tools) and bucket by bucket (the chart and the day breakdown).
   const list = createMemo(() => buckets(range(), now() - (now() % 60_000)))
-  const [localReport, setLocalReport] = createSignal<{ whole: SessionStatsInfo; perDay: (SessionStatsInfo | undefined)[] }>()
+  // The first bucket moves only when an hour (24h view) or a day ends: the moment the loaded report goes stale.
+  const rollover = createMemo(() => list()[0]?.from)
+  // The report keeps the buckets it was read for, so its labels never drift from its numbers as the clock moves on.
+  const [localReport, setLocalReport] = createSignal<{
+    whole: SessionStatsInfo
+    perDay: (SessionStatsInfo | undefined)[]
+    range: ReportRange
+    starts: number[]
+  }>()
   const [localLoading, setLocalLoading] = createSignal(true)
   const [localFailed, setLocalFailed] = createSignal(false)
   const localServer = createMemo(() => source() === "local" ? server() : undefined)
@@ -175,7 +183,7 @@ export function UsageReport() {
     }),
   )
   createEffect(
-    on([range, tick, localServer], ([period, , current]) => {
+    on([range, tick, localServer, rollover], ([period, , current]) => {
       const client = current?.client
       if (!client) return
       const controller = new AbortController()
@@ -191,7 +199,7 @@ export function UsageReport() {
         .then(([whole, perDay]) => {
           if (controller.signal.aborted) return
           batch(() => {
-            setLocalReport({ whole, perDay })
+            setLocalReport({ whole, perDay, range: period, starts: bucketList.map((bucket) => bucket.from) })
             setLocalLoading(false)
           })
         })
@@ -250,10 +258,10 @@ export function UsageReport() {
   const headline = () => (metric() === "cost" ? sum().value : sum().processed)
   // Bucket starts: local hours or days for this computer, UTC days for the Console export.
   const starts = createMemo(() =>
-    source() === "console" ? (consoleReport()?.perDay.map((day) => day.range.from) ?? []) : list().map((bucket) => bucket.from),
+    source() === "console" ? (consoleReport()?.perDay.map((day) => day.range.from) ?? []) : (localReport()?.starts ?? []),
   )
   const timeZone = () => (source() === "console" ? "UTC" : undefined)
-  const hourly = () => range() === "day" && source() === "local"
+  const hourly = () => source() === "local" && (localReport()?.range ?? range()) === "day"
   const bucketFormatter = createMemo(() => new Intl.DateTimeFormat(locale(), hourly()
     ? { hour: "2-digit", minute: "2-digit" }
     : { weekday: "short", day: "numeric", month: "short", timeZone: timeZone() }))
@@ -494,7 +502,10 @@ export function UsageReport() {
             </div>
             <div class="gr-chart-card">
               <h2 class="gr-h2">
-                {ctx.t(`report.chart.${metric()}.${range() === "day" ? "hourly" : "daily"}`)}
+                {/* The Console export carries what was charged, not a list-price estimate. */}
+                {source() === "console" && metric() === "cost"
+                  ? ctx.t("report.chart.charged.daily")
+                  : ctx.t(`report.chart.${metric()}.${hourly() ? "hourly" : "daily"}`)}
               </h2>
               <AreaChart
                 series={chartSeries()}

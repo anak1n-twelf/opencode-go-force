@@ -6,6 +6,24 @@ All notable changes to this project are documented here. The format follows
 
 ## Unreleased
 
+### Fixed
+
+- The monthly window started on the wrong day when its reset fell on the 29th–31st (`setMonth` overflow),
+  which skewed its pace, elapsed marker and run-out projection.
+- The Console report counted people whose only usage was outside the selected range.
+- The report chart's labels drifted one hour (or day) from its numbers after the clock rolled over; the
+  report now keeps the buckets it was read for and reloads when a bucket ends.
+- The Console report's cost chart was titled "value at list price" although it shows the charged cost.
+- Budgets named a model by its raw id when the app's model list did not know it, instead of the budget's
+  own model name.
+- The bucket cache could serve another server's or another time zone's stats.
+- The side panel showed the previous range's numbers while a new range loaded, and hid its error.
+
+### Changed
+
+- The npm package is `@anak1n/opencode-go-usage`; the unscoped name belongs to an unrelated package. The
+  plugin id and command ids follow the package name.
+
 ## 0.1.0 - 2026-11-27
 
 ### Added

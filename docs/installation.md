@@ -1,7 +1,8 @@
 # Installation
 
-This guide installs OpenCode Go Usage from a local clone. The plugin has no server half: it is one
-prebuilt CommonJS bundle that OpenCode Desktop loads from the folder you register.
+This guide installs OpenCode Go Usage from a local clone. The plugin has no OpenCode server part: it is one
+prebuilt CommonJS bundle that OpenCode Desktop loads from the folder you register. The clone commands pin
+the `v0.1.0` release; omit `--branch v0.1.0` to track `main`.
 
 ## Requirements
 
@@ -20,7 +21,7 @@ Only the Go-specific limits are empty.
 ### 1. Clone the repository
 
 ```powershell
-git clone https://github.com/anak1n-twelf/opencode-go-usage.git "$env:USERPROFILE\opencode-go-usage"
+git clone --branch v0.1.0 https://github.com/anak1n-twelf/opencode-go-usage.git "$env:USERPROFILE\opencode-go-usage"
 ```
 
 You can choose another folder, for example `D:\plugins\opencode-go-usage`. Avoid paths with `#`, `%` or
@@ -70,7 +71,7 @@ full reload if needed. No restart of the desktop app is required.
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/anak1n-twelf/opencode-go-usage.git ~/opencode-go-usage
+git clone --branch v0.1.0 https://github.com/anak1n-twelf/opencode-go-usage.git ~/opencode-go-usage
 ```
 
 ### 2. Register the plugin
@@ -178,6 +179,13 @@ in-memory report caches; the side panel refreshes on its next poll.
 
 The sidebar preference is stored under the plugin's id in OpenCode's global storage. It is a single
 boolean and is inert after uninstall.
+
+## Upgrading from the unscoped package
+
+The npm package is now `@anak1n/opencode-go-usage`; the old unscoped name belongs to another project. The
+plugin id (and command ids) follow the package name, so a copy installed before the rename starts with a
+new id: reconnect the Console key and set the sidebar switch again. The usage data itself is read from
+OpenCode, so nothing is lost.
 
 ## Multiple OpenCode installations
 

@@ -9,7 +9,7 @@
 [![OpenCode Desktop](https://img.shields.io/badge/OpenCode%20Desktop-2.4.1-6f42c1)](https://opencode.ai)
 [![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-2ea44f)](#compatibility)
 
-[Features](#feature-tour) · [Install](#installation) · [Documentation](#documentation) · [Privacy](docs/privacy.md) · [Development](docs/development.md)
+[Features](#feature-tour) · [Install](#installation) · [Website](https://anak1n-twelf.github.io/opencode-go-usage/) · [Documentation](#documentation) · [Privacy](docs/privacy.md) · [Development](docs/development.md) · [Español](README.es.md)
 
 </div>
 
@@ -112,7 +112,7 @@ DPAPI/Keychain/libsecret, and never exposed to the app's windows. No key is requ
 | Report header | **Show quota in sidebar** switch |
 
 Every entry follows the app language (English and Spanish are included). The plugin declares no default
-shortcut, so you can bind `opencode-go-usage.open` in **Settings → Shortcuts** without conflicts.
+shortcut, so you can bind `@anak1n/opencode-go-usage.open` in **Settings → Shortcuts** without conflicts.
 
 ## Installation
 
@@ -127,7 +127,7 @@ shortcut, so you can bind `opencode-go-usage.open` in **Settings → Shortcuts**
 ### Windows (PowerShell)
 
 ```powershell
-git clone https://github.com/anak1n-twelf/opencode-go-usage.git "$env:USERPROFILE\opencode-go-usage"
+git clone --branch v0.1.0 https://github.com/anak1n-twelf/opencode-go-usage.git "$env:USERPROFILE\opencode-go-usage"
 ```
 
 Open `%USERPROFILE%\.config\opencode\opencode.jsonc` and add the folder to `plugins`:
@@ -146,7 +146,7 @@ Use forward slashes. Keep any existing entries in the array.
 ### Linux
 
 ```bash
-git clone https://github.com/anak1n-twelf/opencode-go-usage.git ~/opencode-go-usage
+git clone --branch v0.1.0 https://github.com/anak1n-twelf/opencode-go-usage.git ~/opencode-go-usage
 ```
 
 Edit `~/.config/opencode/opencode.jsonc`:
@@ -161,6 +161,8 @@ Edit `~/.config/opencode/opencode.jsonc`:
 ```
 
 ### Verify
+
+The clone commands above pin the release tag. Omit `--branch v0.1.0` to track `main` instead.
 
 1. Save the config. OpenCode reloads plugins automatically.
 2. Open **Settings → Extensions → Plugins**; **opencode-go-usage** should be listed and enabled.
@@ -187,7 +189,7 @@ More detail: [Installation guide](docs/installation.md).
 ## Privacy and security
 
 - **Local first.** Limits and statistics come from the OpenCode server running on your machine. The
-  plugin has no server, no analytics and no update pings.
+  plugin has no remote server, no analytics and no update pings.
 - **No credentials in this repository.** The source, tests, CI and screenshots contain no API keys,
   tokens, account IDs, session titles or personal paths. Screenshots use synthetic demo data.
 - **Console key.** Optional. It is encrypted with Electron `safeStorage` (DPAPI on Windows, Keychain on
@@ -226,7 +228,8 @@ OpenCode Desktop window                     Electron main process
 └──────────────────────────────┘
 ```
 
-The GUI bundle is one CommonJS file loaded by Desktop; it has no server-side half. See
+The GUI bundle is one CommonJS file loaded by Desktop. Most of it renders in the app's windows; a small
+main-process half exists only for the optional Console export, where it keeps the key and makes the call. See
 [docs/architecture.md](docs/architecture.md) for the process split, data sources, polling and the pace
 algorithm.
 

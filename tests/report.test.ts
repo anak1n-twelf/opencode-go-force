@@ -92,6 +92,12 @@ test("turns the export into UTC-day buckets with charged cost", () => {
   const sum = totals(whole, chargedValuation(() => undefined))
   assert.ok(Math.abs(sum.value - (15.123348 + 2.145 + 5.87)) < 1e-9)
 })
+
+test("counts only the people with usage inside the range", () => {
+  const now = Date.parse("2026-11-25T15:00:00Z")
+  const outside = `${CSV}\r\n2026-10-01,member,user_9,Old Member,opencode,claude-haiku-5-5,3,10,10,0,0,0,100,0.000001`
+  assert.equal(exportToStats(parseExport(outside), "7d", now).whole.sessions, 2)
+})
 test("one row per model, whichever providers and variants it ran through", () => {
   // The shape the server reported: hy4-flash-free split three ways.
   const usage = (providerID: string, id: string, variant: string, steps: number, input: number, cost = 0) => ({

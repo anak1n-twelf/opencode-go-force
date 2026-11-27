@@ -13,7 +13,7 @@ OpenCode Desktop evaluates the same `dist/gui-experimental.cjs` file in two plac
 | Electron main | `main(ctx)` | Console API key storage, keychain encryption, the usage export HTTP call |
 
 The bundle declares no server part, so the Desktop app assigns the plugin id from the package name:
-`opencode-go-usage`.
+`@anak1n/opencode-go-usage`.
 
 ```text
 src/gui.tsx ──────────────┐
@@ -152,7 +152,8 @@ For a window with reset `R`:
 
 - 5-hour start = `R - 5h`;
 - weekly start = `R - 7d`;
-- monthly start = one calendar month before `R`.
+- monthly start = one calendar month before `R`, in UTC, clamped to the shorter month's last day (a reset on
+  31 March started on the last day of February).
 
 `elapsed = (now - start) / (R - start) * 100`.
 

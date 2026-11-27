@@ -12,6 +12,15 @@ test("windows start 5 hours, 7 days and one calendar month before their reset", 
   assert.equal(new Date(windowStart("monthly", reset)).getMonth(), 10)
 })
 
+test("a monthly window ending on the 29th–31st starts on the shorter month's last day", () => {
+  const start = (reset: string) => new Date(windowStart("monthly", Date.parse(reset))).toISOString()
+  assert.equal(start("2027-03-31T08:30:00.000Z"), "2027-02-28T08:30:00.000Z")
+  assert.equal(start("2028-03-31T08:30:00.000Z"), "2028-02-29T08:30:00.000Z")
+  assert.equal(start("2027-05-31T00:00:00.000Z"), "2027-04-30T00:00:00.000Z")
+  assert.equal(start("2027-01-15T12:00:00.000Z"), "2026-12-15T12:00:00.000Z")
+  assert.equal(start("2027-04-15T12:00:00.000Z"), "2027-03-15T12:00:00.000Z")
+})
+
 test("reads pace the way T3 Code does: usage against elapsed window time", () => {
   const reset = 10 * HOUR
   // 5h window from 5h to 10h; now at 6h → 20% elapsed.

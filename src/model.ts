@@ -7,13 +7,27 @@ export type WindowKey = (typeof WINDOWS)[number]
 const HOUR = 3_600_000
 const DAY = 24 * HOUR
 
-/** When a window started: 5 hours or 7 days before its reset, and one calendar month before for the monthly one. */
+/**
+ * When a window started: 5 hours or 7 days before its reset, and one calendar month before for the monthly one.
+ * The month is counted in UTC and clamped to the shorter month's last day: a reset on 31 March started on 28 (or 29)
+ * February, not on 3 March as `setMonth` would overflow to.
+ */
 export function windowStart(key: WindowKey, resetsAt: number) {
   if (key === "rolling") return resetsAt - 5 * HOUR
   if (key === "weekly") return resetsAt - 7 * DAY
-  const start = new Date(resetsAt)
-  start.setMonth(start.getMonth() - 1)
-  return start.getTime()
+  const end = new Date(resetsAt)
+  const year = end.getUTCFullYear()
+  const month = end.getUTCMonth() - 1
+  const lastDay = new Date(Date.UTC(year, month + 1, 0)).getUTCDate()
+  return Date.UTC(
+    year,
+    month,
+    Math.min(end.getUTCDate(), lastDay),
+    end.getUTCHours(),
+    end.getUTCMinutes(),
+    end.getUTCSeconds(),
+    end.getUTCMilliseconds(),
+  )
 }
 
 export type Pace = "limited" | "ahead" | "even" | "under" | "idle"

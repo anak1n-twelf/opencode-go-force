@@ -1,9 +1,12 @@
 {
-  "name": "opencode-go-usage",
+  "name": "@anak1n/opencode-go-usage",
   "version": "0.1.0",
   "description": "OpenCode Go limits, quota and usage analytics inside OpenCode Desktop.",
   "type": "module",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "author": "Anak1n (https://github.com/anak1n-twelf)",
   "homepage": "https://github.com/anak1n-twelf/opencode-go-usage#readme",
   "repository": {

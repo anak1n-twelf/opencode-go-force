@@ -56,24 +56,31 @@ export function UsagePanel(props: PanelProps) {
   const [statsTick, setStatsTick] = createSignal(0)
   const statsTimer = setInterval(() => setStatsTick((value) => value + 1), 60_000)
   onCleanup(() => clearInterval(statsTimer))
-  createEffect(() => {
-    statsTick()
-    const { from, to } = rangeBounds(range(), Date.now())
-    const controller = new AbortController()
-    onCleanup(() => controller.abort())
-    void props.session.server.client.experimental.session
-      .stats(
-        { from, to, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone, tools: "detail" },
-        { signal: controller.signal },
-      )
-      .then((value) => {
-        setStats(value)
+  createEffect(
+    on([range, statsTick], ([current], previous) => {
+      // A new range must not show the last range's numbers while it loads, or hide its own error behind them.
+      if (!previous || previous[0] !== current) {
+        setStats(undefined)
         setStatsError(false)
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setStatsError(true)
-      })
-  })
+      }
+      const { from, to } = rangeBounds(current, Date.now())
+      const controller = new AbortController()
+      onCleanup(() => controller.abort())
+      void props.session.server.client.experimental.session
+        .stats(
+          { from, to, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone, tools: "detail" },
+          { signal: controller.signal },
+        )
+        .then((value) => {
+          if (controller.signal.aborted) return
+          setStats(value)
+          setStatsError(false)
+        })
+        .catch(() => {
+          if (!controller.signal.aborted) setStatsError(true)
+        })
+    }),
+  )
 
   const refresh = () => {
     void entry().refresh()
@@ -300,7 +307,13 @@ export function BudgetRow(props: { ctx: Ctx; budget: UsageLimitsBudget; now: num
   const label = () =>
     props.budget.coverage === "all"
       ? props.budget.vendors.join(", ") || "—"
-      : props.budget.models.map((model) => props.modelName(model.providerID, model.modelID) || model.name).join(", ")
+      : props.budget.models
+          .map((model) => {
+            // modelName falls back to the raw id; the budget's own name reads better than that.
+            const name = props.modelName(model.providerID, model.modelID)
+            return name === model.modelID ? model.name || name : name
+          })
+          .join(", ")
   return (
     <div class="gu-window" data-level={used() >= 90 ? 2 : used() >= 75 ? 1 : 0}>
       <div class="gu-window-head">

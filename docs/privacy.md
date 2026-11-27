@@ -5,7 +5,8 @@ reads, what it stores, what leaves the computer, and how to verify it.
 
 ## Summary
 
-- **No account, no telemetry, no analytics, no tracking.** The plugin has no server component.
+- **No remote server and no telemetry.** The plugin has no OpenCode server part and no analytics service; a
+  small Electron main-process half exists only for the optional Console export.
 - **Local by default.** Limits and statistics come from the OpenCode server running on your computer.
 - **The Console export is opt-in.** It is the only feature that sends data to a remote service, and it
   requires a key you provide.
