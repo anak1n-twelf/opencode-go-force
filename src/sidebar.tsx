@@ -5,7 +5,6 @@ import type definition from "./gui"
 import { duration, tightest, viewWindows } from "./model"
 import { hold, limitsFor, SLOW, useUsageWorkspace } from "./store"
 
-const labels = { rolling: "5-hour", weekly: "Weekly", monthly: "Monthly" }
 const footerSelector = '[data-slot="vertical-tabs-sidebar"] [data-slot="vertical-tabs-footer"]'
 
 export function SidebarQuota() {
@@ -64,10 +63,10 @@ export function SidebarQuota() {
   return (
     <Show when={windows().length > 0}>
       <Portal mount={mount}>
-        <section class="gu-sidebar-quota" aria-label="OpenCode Go quota" lang="en">
+        <section class="gu-sidebar-quota" aria-label={ctx.t("sidebar.title")} lang={ctx.locale.locale()}>
           <header>
-            <strong>OpenCode Go</strong>
-            <span>Remaining</span>
+            <strong>{ctx.t("sidebar.title")}</strong>
+            <span>{ctx.t("sidebar.remaining")}</span>
           </header>
           <dl>
             <For each={windows()}>
@@ -76,10 +75,14 @@ export function SidebarQuota() {
                 const left = () => item.resetsAt - now()
                 return (
                   <>
-                    <dt>{labels[item.key]}</dt>
+                    <dt>{ctx.t(`sidebar.${item.key}`)}</dt>
                     <dd>
                       <Show when={mostUsed() === item.key}>
-                        <span class="gu-sidebar-reset">{left() > 0 ? `Resets in ${duration(left())}` : "Resets soon"}</span>
+                        <span class="gu-sidebar-reset">
+                          {left() > 0
+                            ? ctx.t("sidebar.resets", { duration: duration(left()) })
+                            : ctx.t("sidebar.resetsSoon")}
+                        </span>
                       </Show>
                       <span class="gu-sidebar-percent" data-tone={remaining <= 10 ? "danger" : remaining <= 30 ? "warning" : undefined}>
                         {remaining}%
