@@ -1,0 +1,60 @@
+# Screenshots
+
+All images in `docs/images/` were captured from OpenCode Desktop 2.4.1 on Windows 11 with a temporary
+**synthetic data build**. No real account, subscription, session, prompt, model catalog, path or key appears
+in them.
+
+## How they were produced
+
+1. A throwaway copy of the plugin was patched with a demo module that returns fixed values for:
+   - the three Go windows and one budget;
+   - local session statistics and activity;
+   - the session statistics chip;
+   - a disconnected, secure Console status.
+2. The demo bundle was loaded in Desktop with the same layout as the real plugin.
+3. Each surface was opened with the plugin's own commands or demo auto-open, then captured at native
+   resolution.
+4. The captures were cropped to the plugin surface (panel, report content, header chips, sidebar block) so
+   the session list, session titles, prompts, settings navigation and desktop were excluded.
+5. The temporary bundle was replaced by the normal production bundle. The demo module is **not** part of
+   this repository or the shipped plugin.
+
+The image padding and borders are added for the README; the UI itself is not retouched.
+
+## Demo values
+
+| Field | Value |
+| --- | --- |
+| Workspace | `Acme` |
+| 5-hour / weekly / monthly | 84% / 61% / 28% used |
+| Budget | Claude Sonnet 4.5, $18.40 of $25.00 |
+| Session | 14 turns, 42 steps, 52.4 tok/s |
+| Report | 224.9M processed tokens, 180 sessions, 3,815 prompts |
+| Models | DeepSeek V4.1 Flash, Claude Sonnet 4.5, GPT-5.1 Codex |
+| Tools | 18,432 calls, 98.5% succeeded |
+
+These values are illustrative and not derived from a real account.
+
+## Inventory
+
+| Image | Surface | What it shows |
+| --- | --- | --- |
+| `session-header.png` | Session header | Statistics chip, Go chip and the context ring |
+| `go-popover.png` | Quota popover | The three windows, resets and the panel action |
+| `panel-limits.png` | Usage panel | Warning banner, limits, pace, budgets and usage tiles |
+| `panel-usage.png` | Usage panel | Activity, token mix, models and the range selector |
+| `sidebar-quota.png` | Sidebar | The compact remaining-quota block |
+| `usage-report.png` | Settings report | Range and measure controls, provider split, chart and totals |
+| `report-limits.png` | Settings report | Limits measure with the three windows and budgets |
+| `console-connect.png` | Settings report | Console source, connect card and privacy note |
+
+## Replacing an image
+
+- Use synthetic data. Never capture a real usage report, key, workspace id, email, session title, prompt
+  or personal path.
+- Crop to the plugin surface; if the app shell is needed, review every pixel for personal content.
+- Keep the same file name and roughly the same aspect ratio so the README stays stable.
+- Update this inventory if you add or remove a surface.
+- Run the repository's secret scan and review the diff before committing.
+
+If you are unsure, open an issue with a description instead of a screenshot and a maintainer can help.
