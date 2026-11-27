@@ -1,26 +1,41 @@
 import { usePlugin, type SlotMap } from "@opencode/plugin/gui"
 import { createEffect, createMemo, createSignal, createUniqueId, For, onCleanup, Show } from "solid-js"
 import type definition from "./gui"
-import { duration, tightest, viewWindows, type WindowView } from "./model"
+import { chipReadings, duration, sectorPath, shownPercent, viewWindows, type WindowView } from "./model"
 import { hold, limitsFor, SLOW } from "./store"
 
-/** A 16px ring, as the app's context ring beside it: track, then the used share. */
-export function Ring(props: { percent: number; level: number; size?: number }) {
+/**
+ * A 16px ring, as the app's context ring beside it: track, then the share shown. With `inner`, a second reading
+ * fills a small pie sector in the centre, inside the same 16px, so the chip never outgrows the context ring.
+ */
+export function Ring(props: { percent: number; level: number; size?: number; inner?: { percent: number; level: number } }) {
   const size = () => props.size ?? 16
-  const radius = () => size() / 2 - 1.75
+  const center = () => size() / 2
+  // The stroke's outer edge on the box edge, as the app's context ring: same 16px, same visual weight.
+  const radius = () => size() / 2 - 1
   const circumference = () => 2 * Math.PI * radius()
+  // Inside the ring's 2px stroke with a 2px gap: 3px on a 16px ring.
+  const dot = () => Math.max(2, radius() - 3.25)
   return (
     <svg class="gu-ring" data-level={props.level} width={size()} height={size()} viewBox={`0 0 ${size()} ${size()}`} aria-hidden="true">
-      <circle class="gu-ring-track" cx={size() / 2} cy={size() / 2} r={radius()} />
+      <circle class="gu-ring-track" cx={center()} cy={center()} r={radius()} />
       <circle
         class="gu-ring-value"
-        cx={size() / 2}
-        cy={size() / 2}
+        cx={center()}
+        cy={center()}
         r={radius()}
         stroke-dasharray={`${circumference()} ${circumference()}`}
         stroke-dashoffset={circumference() * (1 - Math.min(100, Math.max(0, props.percent)) / 100)}
-        transform={`rotate(-90 ${size() / 2} ${size() / 2})`}
+        transform={`rotate(-90 ${center()} ${center()})`}
       />
+      <Show when={props.inner}>
+        {(inner) => (
+          <>
+            <circle class="gu-ring-dot-track" cx={center()} cy={center()} r={dot()} />
+            <path class="gu-ring-dot" data-level={inner().level} d={sectorPath(center(), center(), dot(), inner().percent)} />
+          </>
+        )}
+      </Show>
     </svg>
   )
 }
@@ -40,7 +55,8 @@ export function HeaderChip(props: { input: SlotMap["session.header"]; onOpen: ()
   // Memoized: a refresh flips `loading` twice; only a new reading should rebuild the rows.
   const info = createMemo(() => entry().state().info)
   const windows = createMemo(() => viewWindows(info(), now()))
-  const top = createMemo(() => tightest(windows()))
+  const readings = createMemo(() => chipReadings(windows()))
+  const mode = () => ctx.stores.displayPreferences.value.chip
   const popupId = `gu-usage-summary-${createUniqueId()}`
   const [pinned, setPinned] = createSignal(false)
   let popup: HTMLDivElement | undefined
@@ -56,7 +72,11 @@ export function HeaderChip(props: { input: SlotMap["session.header"]; onOpen: ()
         {(item) => (
           <span class="gu-tip-row" data-level={item.level}>
             <span>{ctx.t(`window.${item.key}`)}</span>
-            <span>{item.limited ? ctx.t("pace.limited") : ctx.t("used", { percent: Math.round(item.used) })}</span>
+            <span>
+              {item.limited
+                ? ctx.t("pace.limited")
+                : ctx.t(mode() === "used" ? "used" : "left", { percent: Math.round(shownPercent(item, mode())) })}
+            </span>
             <span>{reset(item)}</span>
           </span>
         )}
@@ -65,8 +85,17 @@ export function HeaderChip(props: { input: SlotMap["session.header"]; onOpen: ()
   )
 
   return (
-    <Show when={top()}>
-      {(view) => (
+    <Show when={readings().short}>
+      {(view) => {
+        const month = () => readings().month
+        // Either window at its limit is the news; the text and colour then speak for the whole plan.
+        const limited = () => view().limited || !!month()?.limited
+        const level = () => Math.max(view().level, month()?.level ?? 0)
+        const label = () =>
+          limited()
+            ? ctx.t("chip.limited")
+            : ctx.t(mode() === "used" ? "chip.label" : "chip.labelLeft", { percent: Math.round(shownPercent(view(), mode())) })
+        return (
         <>
           <ctx.ui.Tooltip
             placement="bottom"
@@ -78,16 +107,18 @@ export function HeaderChip(props: { input: SlotMap["session.header"]; onOpen: ()
               data-variant="ghost-muted"
               data-size="normal"
               class="gu-chip"
-              data-level={view().level}
+              data-level={level()}
               aria-label={ctx.t("chip.title")}
               aria-expanded={pinned()}
               popovertarget={popupId}
             >
-              <Ring percent={view().used} level={view().level} />
+              <Ring
+                percent={shownPercent(view(), mode())}
+                level={view().level}
+                inner={month() ? { percent: shownPercent(month()!, mode()), level: month()!.level } : undefined}
+              />
               <Show when={!props.input.compact}>
-                <span class="gu-chip-text">
-                  {view().limited ? ctx.t("chip.limited") : ctx.t("chip.label", { percent: Math.round(view().used) })}
-                </span>
+                <span class="gu-chip-text">{label()}</span>
               </Show>
             </button>
           </ctx.ui.Tooltip>
@@ -111,7 +142,8 @@ export function HeaderChip(props: { input: SlotMap["session.header"]; onOpen: ()
             </div>
           </div>
         </>
-      )}
+        )
+      }}
     </Show>
   )
 }

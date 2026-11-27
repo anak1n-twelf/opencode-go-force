@@ -109,6 +109,44 @@ export function tightest(windows: readonly WindowView[]): WindowView | undefined
   )[0]
 }
 
+/** What a reading shows: the share used, or the share left. */
+export type Display = "used" | "remaining"
+
+/** The percentage a window shows in `mode`, 0–100. A limited window is all used, nothing left. */
+export function shownPercent(view: Pick<WindowView, "used" | "left" | "limited">, mode: Display) {
+  if (view.limited) return mode === "used" ? 100 : 0
+  return clamp(mode === "used" ? view.used : view.left)
+}
+
+/** The tone a reading takes, from what is used whatever it shows: watch from 70%, critical from 90% or limited. */
+export function usedTone(view: Pick<WindowView, "used" | "limited">): "warning" | "danger" | undefined {
+  if (view.limited || view.used >= 90) return "danger"
+  return view.used >= 70 ? "warning" : undefined
+}
+
+/**
+ * The header chip's two readings: the outer ring is the tighter of the 5-hour and weekly windows, the centre the
+ * monthly one, so the month is always in view without a second chip.
+ */
+export function chipReadings(windows: readonly WindowView[]) {
+  return {
+    short: tightest(windows.filter((view) => view.key !== "monthly")),
+    month: windows.find((view) => view.key === "monthly"),
+  }
+}
+
+/** SVG path of a pie sector from 12 o'clock, clockwise, `percent` of a full turn; a full disc at 100. */
+export function sectorPath(cx: number, cy: number, r: number, percent: number) {
+  const share = clamp(percent) / 100
+  if (share <= 0) return ""
+  if (share >= 1) return `M${cx} ${cy - r}A${r} ${r} 0 1 1 ${cx} ${cy + r}A${r} ${r} 0 1 1 ${cx} ${cy - r}Z`
+  const angle = share * 2 * Math.PI
+  const x = cx + r * Math.sin(angle)
+  const y = cy - r * Math.cos(angle)
+  const round = (value: number) => Math.round(value * 1000) / 1000
+  return `M${cx} ${cy}L${cx} ${cy - r}A${r} ${r} 0 ${share > 0.5 ? 1 : 0} 1 ${round(x)} ${round(y)}Z`
+}
+
 /** "3h 12m", "2d 4h", "45m", "<1m". */
 export function duration(ms: number) {
   if (ms < 60_000) return "<1m"

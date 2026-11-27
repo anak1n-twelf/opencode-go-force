@@ -1,6 +1,18 @@
 import assert from "node:assert/strict"
 import test from "node:test"
-import { duration, fillDays, rangeBounds, tightest, viewWindow, viewWindows, windowStart } from "../src/model.ts"
+import {
+  chipReadings,
+  duration,
+  fillDays,
+  rangeBounds,
+  sectorPath,
+  shownPercent,
+  tightest,
+  usedTone,
+  viewWindow,
+  viewWindows,
+  windowStart,
+} from "../src/model.ts"
 
 const HOUR = 3_600_000
 const DAY = 24 * HOUR
@@ -84,4 +96,44 @@ test("does not warn from the first sliver of a window", () => {
   const view = viewWindow("monthly", { percent: 7, limited: false, resetsAt: reset }, reset - 29 * DAY)
   assert.equal(view.runsOutAt, undefined)
   assert.equal(view.level, 0)
+})
+
+test("a reading shows what is used or what is left, and a limited window is all used", () => {
+  assert.equal(shownPercent({ used: 18, left: 82, limited: false }, "used"), 18)
+  assert.equal(shownPercent({ used: 18, left: 82, limited: false }, "remaining"), 82)
+  assert.equal(shownPercent({ used: 64, left: 36, limited: true }, "used"), 100)
+  assert.equal(shownPercent({ used: 64, left: 36, limited: true }, "remaining"), 0)
+})
+
+test("the warning tone follows what is used, whatever the reading shows", () => {
+  assert.equal(usedTone({ used: 18, limited: false }), undefined)
+  assert.equal(usedTone({ used: 70, limited: false }), "warning")
+  assert.equal(usedTone({ used: 90, limited: false }), "danger")
+  assert.equal(usedTone({ used: 5, limited: true }), "danger")
+})
+
+test("the header chip rings the tighter short window and keeps the month in its centre", () => {
+  const reset = 10 * DAY
+  const now = reset - 2 * DAY
+  const windows = viewWindows(
+    {
+      go: {
+        rolling: { percent: 1, limited: false, resetsAt: now + 4 * HOUR },
+        weekly: { percent: 18, limited: false, resetsAt: reset },
+        monthly: { percent: 95, limited: false, resetsAt: reset + 20 * DAY },
+      },
+    } as never,
+    now,
+  )
+  const { short, month } = chipReadings(windows)
+  // The month is the fullest here, yet the ring stays on the short windows: the centre carries the month.
+  assert.equal(short?.key, "weekly")
+  assert.equal(month?.key, "monthly")
+})
+
+test("draws the monthly centre as a pie sector from 12 o'clock", () => {
+  assert.equal(sectorPath(8, 8, 3, 0), "")
+  assert.equal(sectorPath(8, 8, 3, 25), "M8 8L8 5A3 3 0 0 1 11 8Z")
+  assert.equal(sectorPath(8, 8, 3, 75), "M8 8L8 5A3 3 0 1 1 5 8Z")
+  assert.match(sectorPath(8, 8, 3, 100), /^M8 5A3 3 0 1 1 8 11A3 3 0 1 1 8 5Z$/)
 })

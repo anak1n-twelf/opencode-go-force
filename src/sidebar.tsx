@@ -2,7 +2,7 @@ import { usePlugin } from "@opencode/plugin/gui"
 import { createEffect, createMemo, createSignal, Index, onCleanup, onMount, Show } from "solid-js"
 import { Portal } from "solid-js/web"
 import type definition from "./gui"
-import { duration, tightest, viewWindows } from "./model"
+import { duration, shownPercent, tightest, usedTone, viewWindows } from "./model"
 import { hold, limitsFor, SLOW, useUsageWorkspace } from "./store"
 
 const footerSelector = '[data-slot="vertical-tabs-sidebar"] [data-slot="vertical-tabs-footer"]'
@@ -61,6 +61,7 @@ export function SidebarQuota() {
   const info = createMemo(() => entry()?.state().info)
   const windows = createMemo(() => viewWindows(info(), now()))
   const mostUsed = createMemo(() => tightest(windows())?.key)
+  const mode = () => ctx.stores.displayPreferences.value.sidebar
 
   return (
     <Show when={windows().length > 0}>
@@ -68,14 +69,14 @@ export function SidebarQuota() {
         <section class="gu-sidebar-quota" aria-label={ctx.t("sidebar.title")} lang={ctx.locale.locale()}>
           <header>
             <strong>{ctx.t("sidebar.title")}</strong>
-            <span>{ctx.t("sidebar.remaining")}</span>
+            <span>{ctx.t(mode() === "used" ? "sidebar.used" : "sidebar.remaining")}</span>
           </header>
           <dl>
             {/* Index, not For: rows keep their nodes across refreshes. Any DOM change in the sidebar costs
                 OpenCode a full style pass (its :has() rules), so only changed text should be touched. */}
             <Index each={windows()}>
               {(item) => {
-                const remaining = () => Math.round(item().limited ? 0 : item().left)
+                const shown = () => Math.round(shownPercent(item(), mode()))
                 const left = () => item().resetsAt - now()
                 return (
                   <>
@@ -88,8 +89,9 @@ export function SidebarQuota() {
                             : ctx.t("sidebar.resetsSoon")}
                         </span>
                       </Show>
-                      <span class="gu-sidebar-percent" data-tone={remaining() <= 10 ? "danger" : remaining() <= 30 ? "warning" : undefined}>
-                        {remaining()}%
+                      {/* The tone follows what is used in either mode, so a warning never flips meaning. */}
+                      <span class="gu-sidebar-percent" data-tone={usedTone(item())}>
+                        {shown()}%
                       </span>
                     </dd>
                   </>

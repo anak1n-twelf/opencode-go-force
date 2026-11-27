@@ -344,11 +344,26 @@ export function UsageReport() {
             )}
           </Show>
         </div>
-        <ctx.ui.Switch
-          label={ctx.t("sidebar.showQuota")}
-          checked={ctx.stores.sidebarPreferences.value.showQuota}
-          onChange={(checked) => ctx.stores.sidebarPreferences.set({ showQuota: checked })}
-        />
+        <div class="gr-display">
+          <ctx.ui.Switch
+            label={ctx.t("sidebar.showQuota")}
+            checked={ctx.stores.sidebarPreferences.value.showQuota}
+            onChange={(checked) => ctx.stores.sidebarPreferences.set({ showQuota: checked })}
+          />
+          <For each={["chip", "sidebar"] as const}>
+            {(place) => (
+              <div class="gr-display-choice">
+                <span>{ctx.t(`display.${place}`)}</span>
+                <Segmented
+                  label={ctx.t(`display.${place}`)}
+                  value={ctx.stores.displayPreferences.value[place]}
+                  onChange={(value) => ctx.stores.displayPreferences.set({ ...ctx.stores.displayPreferences.value, [place]: value })}
+                  options={(["used", "remaining"] as const).map((value) => ({ value, label: ctx.t(`display.${value}`) }))}
+                />
+              </div>
+            )}
+          </For>
+        </div>
       </div>
       <div class="gr-controls">
         <Segmented

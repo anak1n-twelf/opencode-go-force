@@ -109,6 +109,24 @@
   stroke: var(--gu-danger);
 }
 
+/* The monthly reading in the ring's centre: a small pie on its own track, toned by its own level. */
+.gu-ring-dot-track {
+  fill: var(--gu-track);
+}
+
+.gu-ring-dot {
+  fill: var(--gu-fill);
+  transition: fill 0.2s ease;
+}
+
+.gu-ring-dot[data-level="1"] {
+  fill: var(--gu-warning);
+}
+
+.gu-ring-dot[data-level="2"] {
+  fill: var(--gu-danger);
+}
+
 /* Header chip: the app's ghost-muted button, as its context ring beside it */
 
 .gu-chip {
@@ -938,6 +956,22 @@
 .gr-slash {
   color: var(--gu-faint);
   opacity: 0.6;
+}
+
+.gr-display {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+}
+
+.gr-display-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gu-muted);
+  font-size: 12px;
+  white-space: nowrap;
 }
 
 .gr-controls {

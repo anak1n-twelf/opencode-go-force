@@ -15,6 +15,12 @@ const definition = Plugin.define({
   i18n,
   stores: {
     sidebarPreferences: Store.global(Schema.Struct({ showQuota: Schema.Boolean }), { showQuota: true }),
+    // What the header chip and the sidebar quota show. A store of its own, so `sidebarPreferences` stored by
+    // earlier versions still decode. The defaults are what each showed before the choice existed.
+    displayPreferences: Store.global(
+      Schema.Struct({ chip: Schema.Literals(["used", "remaining"]), sidebar: Schema.Literals(["used", "remaining"]) }),
+      { chip: "used", sidebar: "remaining" },
+    ),
   },
   // The Console key and the export call live in the main process; see main.ts.
   main: (ctx) => setupMain(ctx),

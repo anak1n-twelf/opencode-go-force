@@ -6,6 +6,18 @@ All notable changes to this project are documented here. The format follows
 
 ## Unreleased
 
+### Added
+
+- The header chip's ring carries the monthly window as a small pie in its centre, inside the same 16px. The
+  ring and its label are the tighter of the 5-hour and weekly windows; either window at its limit reads as
+  "Go limit".
+- Settings choices for what the header chip and the sidebar quota show: used or remaining. The warning colours
+  follow what is used in either mode.
+
+### Changed
+
+- The header ring is now exactly the size of OpenCode's context ring beside it (it was 1.5px narrower).
+
 ## 0.1.0 - 2026-11-27
 
 ### Added
