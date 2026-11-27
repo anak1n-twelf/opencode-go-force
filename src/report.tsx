@@ -83,7 +83,8 @@ export function UsageReport() {
     const entry = limits()
     if (entry) onCleanup(hold(entry, FAST))
   })
-  const info = () => limits()?.state().info
+  // Memoized: a refresh flips `loading` twice; only a new reading should rebuild the rows.
+  const info = createMemo(() => limits()?.state().info)
   const windows = createMemo(() => viewWindows(info(), now()))
 
   // Names and list prices, from the app's model and provider lists.

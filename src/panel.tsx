@@ -19,7 +19,8 @@ export function UsagePanel(props: PanelProps) {
   const clock = setInterval(() => setNow(Date.now()), 15_000)
   onCleanup(() => clearInterval(clock))
 
-  const info = () => state().info
+  // Memoized: a refresh flips `loading` twice; only a new reading should rebuild the rows.
+  const info = createMemo(() => state().info)
   const windows = createMemo(() => viewWindows(info(), now()))
   const top = createMemo(() => tightest(windows()))
   const banner = createMemo(() => {

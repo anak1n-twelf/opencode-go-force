@@ -1,5 +1,5 @@
 import { usePlugin } from "@opencode/plugin/gui"
-import { createEffect, createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js"
+import { createEffect, createMemo, createSignal, Index, onCleanup, onMount, Show } from "solid-js"
 import { Portal } from "solid-js/web"
 import type definition from "./gui"
 import { duration, tightest, viewWindows } from "./model"
@@ -57,7 +57,9 @@ export function SidebarQuota() {
     })
   })
 
-  const windows = createMemo(() => viewWindows(entry()?.state().info, now()))
+  // Memoized: a refresh flips `loading` twice; only a new reading should rebuild the rows.
+  const info = createMemo(() => entry()?.state().info)
+  const windows = createMemo(() => viewWindows(info(), now()))
   const mostUsed = createMemo(() => tightest(windows())?.key)
 
   return (
@@ -69,29 +71,31 @@ export function SidebarQuota() {
             <span>{ctx.t("sidebar.remaining")}</span>
           </header>
           <dl>
-            <For each={windows()}>
+            {/* Index, not For: rows keep their nodes across refreshes. Any DOM change in the sidebar costs
+                OpenCode a full style pass (its :has() rules), so only changed text should be touched. */}
+            <Index each={windows()}>
               {(item) => {
-                const remaining = Math.round(item.limited ? 0 : item.left)
-                const left = () => item.resetsAt - now()
+                const remaining = () => Math.round(item().limited ? 0 : item().left)
+                const left = () => item().resetsAt - now()
                 return (
                   <>
-                    <dt>{ctx.t(`sidebar.${item.key}`)}</dt>
+                    <dt>{ctx.t(`sidebar.${item().key}`)}</dt>
                     <dd>
-                      <Show when={mostUsed() === item.key}>
+                      <Show when={mostUsed() === item().key}>
                         <span class="gu-sidebar-reset">
                           {left() > 0
                             ? ctx.t("sidebar.resets", { duration: duration(left()) })
                             : ctx.t("sidebar.resetsSoon")}
                         </span>
                       </Show>
-                      <span class="gu-sidebar-percent" data-tone={remaining <= 10 ? "danger" : remaining <= 30 ? "warning" : undefined}>
-                        {remaining}%
+                      <span class="gu-sidebar-percent" data-tone={remaining() <= 10 ? "danger" : remaining() <= 30 ? "warning" : undefined}>
+                        {remaining()}%
                       </span>
                     </dd>
                   </>
                 )
               }}
-            </For>
+            </Index>
           </dl>
         </section>
       </Portal>

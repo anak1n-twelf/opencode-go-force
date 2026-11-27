@@ -37,7 +37,9 @@ export function HeaderChip(props: { input: SlotMap["session.header"]; onOpen: ()
   const clock = setInterval(() => setNow(Date.now()), 30_000)
   onCleanup(() => clearInterval(clock))
 
-  const windows = createMemo(() => viewWindows(entry().state().info, now()))
+  // Memoized: a refresh flips `loading` twice; only a new reading should rebuild the rows.
+  const info = createMemo(() => entry().state().info)
+  const windows = createMemo(() => viewWindows(info(), now()))
   const top = createMemo(() => tightest(windows()))
   const popupId = `gu-usage-summary-${createUniqueId()}`
   const [pinned, setPinned] = createSignal(false)
