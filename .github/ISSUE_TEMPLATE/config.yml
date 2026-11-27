@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Installation and troubleshooting
+    url: https://github.com/anak1n-twelf/opencode-go-usage/blob/main/docs/troubleshooting.md
+    about: Check the common problems before opening an issue.
+  - name: Privacy and data flow
+    url: https://github.com/anak1n-twelf/opencode-go-usage/blob/main/docs/privacy.md
+    about: What the plugin reads, stores and sends.
+  - name: Security report
+    url: https://github.com/anak1n-twelf/opencode-go-usage/security/advisories/new
+    about: Report a vulnerability privately, not as a public issue.
