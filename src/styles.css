@@ -958,20 +958,14 @@
   opacity: 0.6;
 }
 
+/* Display options under the report: the app's own settings sections, spaced like the app's pages. The scroll
+   margin keeps the section clear of the sticky header when the toolbar button scrolls to it. */
 .gr-display {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 16px;
-}
-
-.gr-display-choice {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--gu-muted);
-  font-size: 12px;
-  white-space: nowrap;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 32px;
+  scroll-margin-top: 96px;
 }
 
 .gr-controls {

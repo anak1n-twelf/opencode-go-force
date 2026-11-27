@@ -122,6 +122,11 @@ const definition = Plugin.define({
       entries: [
         { id: "usage", title: ctx.t("report.title") },
         { id: "limits", title: ctx.t("section.limits") },
+        {
+          id: "display",
+          title: ctx.t("display.title"),
+          keywords: "sidebar chip header used remaining monthly weekly barra lateral usado restante mensual semanal",
+        },
       ],
       render: () => <UsageReport />,
     }))

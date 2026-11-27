@@ -40,8 +40,8 @@ Two chips sit beside OpenCode's context ring:
   time to first token and both the last-answer and whole-session TPS.
 - **Go quota** — a compact ring and a percentage. The ring is the tighter of the 5-hour and weekly windows,
   and a small pie in its centre is the monthly one; the percentage reads the monthly window by default.
-  Colors move from calm to warning to danger as each window fills. Choose in the report header which window
-  the number reads and whether it shows the share used or the share left.
+  Colors move from calm to warning to danger as each window fills. Choose in **Settings → Usage → Display
+  options** which window the number reads and whether it shows the share used or the share left.
 
 Both respect the compact header: only the icon and ring remain when there is no room for labels.
 
@@ -78,7 +78,7 @@ from the side panel's **+** menu.
 ![Sidebar quota](docs/images/sidebar-quota.svg)
 
 An optional, compact quota block above the sidebar footer shows the share left (or used, if you prefer) of all three windows.
-The window closest to its limit also shows when it resets. Turn it on or off, and choose used or remaining, from the report header.
+The window closest to its limit also shows when it resets. Turn it on or off, and choose used or remaining, in **Settings → Usage → Display options**.
 
 ### Full usage report
 
@@ -112,8 +112,8 @@ DPAPI/Keychain/libsecret, and never exposed to the app's windows. No key is requ
 | Command palette | **Open Go usage**, **Refresh Go usage**, **Open Go usage report** |
 | Session panel **+** menu | **Go usage** |
 | Titlebar | **Usage** shortcut to the Settings report |
-| Settings | **Usage** page with searchable **Usage** and **Limits** entries |
-| Report header | **Show quota in sidebar** switch |
+| Settings | **Usage** page with searchable **Usage**, **Limits** and **Display options** entries |
+| Display options | What the header chip shows, its number's window, the sidebar quota switch and what it shows |
 
 Every entry follows the app language (English and Spanish are included). The plugin declares no default
 shortcut, so you can bind `@anak1n/opencode-go-force.open` in **Settings → Shortcuts** without conflicts.

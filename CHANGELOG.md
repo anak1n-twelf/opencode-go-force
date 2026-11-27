@@ -8,8 +8,14 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
-- **Chip number** in the report header: the header chip's percentage reads the monthly window (the centre
-  pie) by default, or the ring's 5-hour/weekly window. The ring itself is unchanged.
+- **Chip number**: the header chip's percentage reads the monthly window (the centre pie) by default, or the
+  ring's 5-hour/weekly window. The ring itself is unchanged.
+
+### Changed
+
+- The display options left the report header for a **Display options** section under the report, in
+  OpenCode's own settings rows with selects, a sliders button beside the breadcrumb and a settings-search
+  entry. The report header keeps only the report's own filters.
 
 ## 0.2.0 - 2026-11-27
 

@@ -40,8 +40,8 @@ Dos chips junto al anillo de contexto de OpenCode:
   tiempo de herramientas, TTFT medio y TPS de la última respuesta y de toda la sesión.
 - **Cuota Go** — anillo compacto y porcentaje. El anillo es la ventana más ajustada entre la de 5 horas y la
   semanal, y un pequeño sector en su centro es la mensual; el porcentaje es el de la mensual por defecto. El
-  color pasa de normal a aviso y a peligro conforme se llena cada ventana. En la cabecera del informe eliges de
-  qué ventana es el número y si muestra lo usado o lo restante.
+  color pasa de normal a aviso y a peligro conforme se llena cada ventana. En **Ajustes → Uso → Opciones de
+  visualización** eliges de qué ventana es el número y si muestra lo usado o lo restante.
 
 En cabeceras estrechas solo quedan el icono y el anillo.
 
@@ -78,7 +78,7 @@ desde el menú **+**.
 
 Bloque compacto sobre el pie de la barra lateral con el porcentaje restante (o usado, si lo prefieres) de las tres ventanas. La ventana
 más cercana al límite muestra también cuándo se reinicia. Se activa o desactiva, y se elige usado o
-restante, desde la cabecera del informe.
+restante, en **Ajustes → Uso → Opciones de visualización**.
 
 ### Informe completo
 
@@ -112,8 +112,8 @@ DPAPI/Keychain/libsecret y nunca llega a las ventanas. No hace falta clave para 
 | Paleta de comandos | **Abrir uso de Go**, **Actualizar uso de Go**, **Abrir informe de uso de Go** |
 | Menú **+** del panel | **Uso de Go** |
 | Barra de título | **Uso**, atajo al informe |
-| Ajustes | Página **Uso** con entradas **Uso** y **Límites** |
-| Cabecera del informe | Interruptor **Mostrar cuota en la barra lateral** |
+| Ajustes | Página **Uso** con entradas **Uso**, **Límites** y **Opciones de visualización** |
+| Opciones de visualización | Qué muestra el chip, de qué ventana es su número, el interruptor de la cuota lateral y qué muestra |
 
 Los ids de comando llevan el nombre del paquete, por ejemplo `@anak1n/opencode-go-force.open`. No hay atajo
 por defecto; puedes asignarlo en **Ajustes → Atajos**.

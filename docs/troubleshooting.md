@@ -131,7 +131,7 @@ keep other plugins working, but the affected surface may disappear. Please open 
 ## How do I reset the plugin state?
 
 - **Console key** — open the report, select **Console**, press **Disconnect the Console**.
-- **Sidebar block** — toggle **Show quota in sidebar** in the report header.
+- **Sidebar block** — toggle **Show quota in sidebar** in Settings → Usage → Display options.
 - **Everything** — remove the plugin from `opencode.jsonc`, save, then re-add it. The encrypted key remains
   in OpenCode's storage until you disconnect it; it is inert without the plugin.
 

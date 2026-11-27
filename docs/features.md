@@ -48,8 +48,8 @@ events.
 
 The right chip is a 16 px ring, the size of OpenCode's context ring, plus `Go 42%`. The ring is the **tightest**
 of the 5-hour and weekly windows; a small pie in the ring's centre is the monthly window, so all three are in
-view without a second chip. The label's number reads the monthly window by default (**Chip number: Monthly**
-in the report header), or the ring's window (**Chip number: 5h / weekly**). If any window is limited, the
+view without a second chip. The label's number reads the monthly window by default (**Chip number: Monthly** in
+[display options](#display-options)), or the ring's window (**Chip number: 5h / weekly**). If any window is limited, the
 label reads `Go limit`. “Tightest”
 means, in order:
 
@@ -66,8 +66,7 @@ Colors:
 | 1 | At least 75%, or at least 50% with a projected exhaustion | Warning |
 | 2 | At least 90%, or limited | Danger |
 
-The ring and the centre pie each take their own window's color. With **Header chip: Remaining** in the report
-header, the ring, the pie and the label show the share left instead (`Go 58% left`); the colors still follow
+The ring and the centre pie each take their own window's color. With **Chip shows: Remaining**, the ring, the pie and the label show the share left instead (`Go 58% left`); the colors still follow
 what is used, so a warning means the same in either mode.
 
 When the header is compact, both chips keep their icon/ring and hide their labels. The chip is a native
@@ -167,12 +166,24 @@ The footer shows how long ago the reading was updated.
 ![Sidebar quota](images/sidebar-quota.svg)
 
 The compact block above the sidebar footer shows **Remaining** quota for all three windows (or **Used**, with
-**Sidebar: Used** in the report header). The window
+**Sidebar shows: Used**). The window
 closest to its limit also shows its reset countdown. Colors follow what is used in either mode: warning
 from 70% used (30% left) and danger from 90% used. It is placed in the sidebar flow by the plugin, not overlaid on the session list.
 
-Turn it on or off with **Show quota in sidebar** in the report header. The preference is stored in
-OpenCode's global plugin store and follows you across windows.
+Turn it on or off with **Show quota in sidebar** in [display options](#display-options). The preference is
+stored in OpenCode's global plugin store and follows you across windows.
+
+### Display options
+
+At the bottom of **Settings → Usage** (the sliders button beside the breadcrumb jumps there, and settings search
+finds it as **Display options**), in OpenCode's own settings rows:
+
+| Section | Row | Choices | Default |
+| --- | --- | --- | --- |
+| Header chip | Chip shows | Used / Remaining | Used |
+| Header chip | Chip number | Monthly / 5h / weekly | Monthly |
+| Sidebar | Show quota in sidebar | On / Off | On |
+| Sidebar | Sidebar shows | Used / Remaining (off while the quota is hidden) | Remaining |
 
 ## Usage report
 

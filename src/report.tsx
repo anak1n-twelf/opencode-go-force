@@ -344,40 +344,14 @@ export function UsageReport() {
             )}
           </Show>
         </div>
-        <div class="gr-display">
-          <ctx.ui.Switch
-            label={ctx.t("sidebar.showQuota")}
-            checked={ctx.stores.sidebarPreferences.value.showQuota}
-            onChange={(checked) => ctx.stores.sidebarPreferences.set({ showQuota: checked })}
+        {/* On the breadcrumb row, which always has room, so it never wraps onto a line of its own. */}
+        <ctx.ui.Tooltip value={ctx.t("display.title")}>
+          <ctx.ui.IconButton
+            icon="sliders"
+            label={ctx.t("display.title")}
+            onClick={() => displaySection?.scrollIntoView({ behavior: "smooth", block: "start" })}
           />
-          <For each={["chip", "sidebar"] as const}>
-            {(place) => (
-              <>
-                <div class="gr-display-choice">
-                  <span>{ctx.t(`display.${place}`)}</span>
-                  <Segmented
-                    label={ctx.t(`display.${place}`)}
-                    value={ctx.stores.displayPreferences.value[place]}
-                    onChange={(value) => ctx.stores.displayPreferences.set({ ...ctx.stores.displayPreferences.value, [place]: value })}
-                    options={(["used", "remaining"] as const).map((value) => ({ value, label: ctx.t(`display.${value}`) }))}
-                  />
-                </div>
-                {/* Which window the chip's number reads, next to the chip's other choice. */}
-                <Show when={place === "chip"}>
-                  <div class="gr-display-choice">
-                    <span>{ctx.t("display.number")}</span>
-                    <Segmented
-                      label={ctx.t("display.number")}
-                      value={ctx.stores.displayPreferences.value.number ?? "monthly"}
-                      onChange={(value) => ctx.stores.displayPreferences.set({ ...ctx.stores.displayPreferences.value, number: value })}
-                      options={(["monthly", "short"] as const).map((value) => ({ value, label: ctx.t(`display.number.${value}`) }))}
-                    />
-                  </div>
-                </Show>
-              </>
-            )}
-          </For>
-        </div>
+        </ctx.ui.Tooltip>
       </div>
       <div class="gr-controls">
         <Segmented
@@ -412,6 +386,54 @@ export function UsageReport() {
           )}
         </Show>
       </div>
+    </div>
+  )
+
+  // Display options: what the header chip and the sidebar quota show. Rarely changed, so they live in a settings
+  // section of their own under the report, with the app's rows, rather than among the report's filters.
+  let displaySection: HTMLDivElement | undefined
+  const display = ctx.stores.displayPreferences
+  const setDisplay = (patch: Partial<typeof display.value>) => display.set({ ...display.value, ...patch })
+  const usedOrLeft = () => (["used", "remaining"] as const).map((value) => ({ value, label: ctx.t(`display.${value}`) }))
+  const displaySettings = (
+    <div ref={displaySection} class="gr-display">
+      <ctx.ui.SettingsSection title={ctx.t("display.chip")}>
+        <ctx.ui.SettingsRow id="display" title={ctx.t("display.chipShows")} description={ctx.t("display.chipShows.description")}>
+          <ctx.ui.Select
+            label={ctx.t("display.chipShows")}
+            value={display.value.chip}
+            onChange={(chip) => setDisplay({ chip })}
+            options={usedOrLeft()}
+          />
+        </ctx.ui.SettingsRow>
+        <ctx.ui.SettingsRow title={ctx.t("display.number")} description={ctx.t("display.number.description")}>
+          <ctx.ui.Select
+            label={ctx.t("display.number")}
+            value={display.value.number ?? "monthly"}
+            onChange={(number) => setDisplay({ number })}
+            options={(["monthly", "short"] as const).map((value) => ({ value, label: ctx.t(`display.number.${value}`) }))}
+          />
+        </ctx.ui.SettingsRow>
+      </ctx.ui.SettingsSection>
+      <ctx.ui.SettingsSection title={ctx.t("display.sidebar")}>
+        <ctx.ui.SettingsRow title={ctx.t("sidebar.showQuota")} description={ctx.t("display.showQuota.description")}>
+          <ctx.ui.Switch
+            label={ctx.t("sidebar.showQuota")}
+            hideLabel
+            checked={ctx.stores.sidebarPreferences.value.showQuota}
+            onChange={(checked) => ctx.stores.sidebarPreferences.set({ showQuota: checked })}
+          />
+        </ctx.ui.SettingsRow>
+        <ctx.ui.SettingsRow title={ctx.t("display.sidebarShows")} description={ctx.t("display.sidebarShows.description")}>
+          <ctx.ui.Select
+            label={ctx.t("display.sidebarShows")}
+            value={display.value.sidebar}
+            onChange={(sidebar) => setDisplay({ sidebar })}
+            options={usedOrLeft()}
+            disabled={!ctx.stores.sidebarPreferences.value.showQuota}
+          />
+        </ctx.ui.SettingsRow>
+      </ctx.ui.SettingsSection>
     </div>
   )
 
@@ -732,6 +754,7 @@ export function UsageReport() {
   return (
     <ctx.ui.SettingsLayout title={ctx.t("report.nav")} description={ctx.t("report.description")} actions={filters}>
       {report}
+      {displaySettings}
     </ctx.ui.SettingsLayout>
   )
 }
