@@ -7,7 +7,7 @@
 [![CI](https://github.com/anak1n-twelf/opencode-go-usage/actions/workflows/ci.yml/badge.svg)](https://github.com/anak1n-twelf/opencode-go-usage/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![OpenCode Desktop](https://img.shields.io/badge/OpenCode%20Desktop-2.4.1-6f42c1)](https://opencode.ai)
-[![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-2ea44f)](#compatibility)
+[![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-2ea44f)](#compatibility)
 
 [Features](#feature-tour) · [Install](#installation) · [Website](https://anak1n-twelf.github.io/opencode-go-usage/) · [Documentation](#documentation) · [Privacy](docs/privacy.md) · [Development](docs/development.md) · [Español](README.es.md)
 
@@ -206,7 +206,7 @@ Read the full data inventory in [docs/privacy.md](docs/privacy.md).
 | OpenCode Desktop 2.4.1 | Supported |
 | Windows 10/11 (x64, ARM64) | Supported; runtime-tested on Windows 11 |
 | Linux (x64, ARM64; deb, rpm, AppImage) | Supported; build and tests verified on Ubuntu 24.04 |
-| macOS | Expected to work; not part of the primary support matrix |
+| macOS | Build and tests in CI; runtime not verified on a Mac |
 | Light and dark themes | Follows the app theme |
 | English, Spanish | Included; other locales fall back to English |
 
