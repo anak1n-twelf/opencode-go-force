@@ -243,7 +243,7 @@ npm run build
 ```
 
 `npm run watch` rebuilds `dist/gui-experimental.cjs` on every change; OpenCode reloads the plugin in every
-window and in the main process. The build is byte-for-byte reproducible across Windows and Linux.
+window and in the main process. The build is byte-for-byte reproducible across Windows, Linux and macOS.
 
 Read [docs/development.md](docs/development.md) for the local workflow, the source map and the demo-data
 screenshot process.
