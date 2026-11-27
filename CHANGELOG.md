@@ -4,9 +4,9 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## Unreleased
 
-## [0.1.0] - 2026-11-27
+## 0.1.0 - 2026-11-27
 
 ### Added
 
@@ -28,6 +28,3 @@ All notable changes to this project are documented here. The format follows
 
 - Refuse to store the Console key when Linux falls back to Electron's `basic_text` backend.
 - Keep the Console key and the export request in the main process; renderers receive only CSV data.
-
-[Unreleased]: https://github.com/anak1n-twelf/opencode-go-usage/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/anak1n-twelf/opencode-go-usage/releases/tag/v0.1.0
