@@ -19,7 +19,7 @@ The plugin never adds a floating window of its own.
 
 ## Session header
 
-![Session header chips](images/session-header.png)
+![Session header chips](images/session-header.svg)
 
 ### Session statistics chip
 
@@ -66,7 +66,7 @@ ghost button and keeps keyboard focus and screen-reader labels.
 
 ## Quota popover
 
-![Go quota popover](images/go-popover.png)
+![Go quota popover](images/go-popover.svg)
 
 Click the Go chip for a pinned popover listing all three windows:
 
@@ -93,7 +93,7 @@ is open it refreshes limits every 30 seconds and local statistics every 60 secon
 
 ### Limits
 
-![Usage panel: limits and budgets](images/panel-limits.png)
+![Usage panel: limits and budgets](images/panel-limits.svg)
 
 One row per Go window:
 
@@ -120,7 +120,7 @@ spent of the limit, a bar and the reset countdown. Budgets are independent of th
 
 ### Your usage
 
-![Usage panel: activity, tokens, models and tools](images/panel-usage.png)
+![Usage panel: activity, tokens, models and tools](images/panel-usage.svg)
 
 A segmented control selects **Today**, **7 days** or **30 days**. The numbers come from OpenCode's local
 session statistics for the current workspace.
@@ -155,7 +155,7 @@ The footer shows how long ago the reading was updated.
 
 ## Sidebar quota
 
-![Sidebar quota](images/sidebar-quota.png)
+![Sidebar quota](images/sidebar-quota.svg)
 
 The compact block above the sidebar footer shows **Remaining** quota for all three windows. The window
 closest to its limit also shows its reset countdown. Colors turn warning at 30% remaining and danger at
@@ -185,7 +185,7 @@ so it follows the theme, language, density and search.
 
 ### Overview
 
-![Usage report](images/usage-report.png)
+![Usage report](images/usage-report.svg)
 
 - **Headline** — processed tokens or list-price value for the range.
 - **Subline** — sessions and prompts for local data; requests and members for Console data.
@@ -226,7 +226,7 @@ duration. The header shows total calls and the overall success rate.
 
 ### Limits
 
-![Usage report limits](images/report-limits.png)
+![Usage report limits](images/report-limits.svg)
 
 Select **Limits** as the measure for a roomy version of the three Go windows and budgets, with the same
 pace marker, projections and reset countdowns as the side panel. When the measure is anything else, a
@@ -234,7 +234,7 @@ compact strip at the bottom summarizes the three windows and links to the limits
 
 ## Console export
 
-![Console connection](images/console-connect.png)
+![Console connection](images/console-connect.svg)
 
 The Console source adds workspace-wide history and real charges:
 

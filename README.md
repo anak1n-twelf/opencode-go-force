@@ -13,7 +13,7 @@
 
 </div>
 
-![OpenCode Go Usage report](docs/images/usage-report.png)
+![OpenCode Go Usage report](docs/images/usage-report.svg)
 
 OpenCode Go Usage is a native GUI plugin for **OpenCode Desktop 2.4.1**. It puts the three OpenCode Go
 usage windows in the session header, shows how fast you are consuming them, and turns the usage OpenCode
@@ -30,7 +30,7 @@ already records into a full report with charts, breakdowns, token types, model c
 
 ### Session header, at a glance
 
-![Session header chips](docs/images/session-header.png)
+![Session header chips](docs/images/session-header.svg)
 
 Two chips sit beside OpenCode's context ring:
 
@@ -43,7 +43,7 @@ Both respect the compact header: only the icon and ring remain when there is no 
 
 ### Quota popover
 
-![Go quota popover](docs/images/go-popover.png)
+![Go quota popover](docs/images/go-popover.svg)
 
 The Go chip opens a popover with all three windows — **5 hours**, **weekly** and **monthly** — each with
 used percentage, reset countdown and warning level. A button opens the full usage panel without leaving
@@ -52,8 +52,8 @@ the session.
 ### Usage side panel
 
 <p align="center">
-  <img src="docs/images/panel-limits.png" alt="Usage panel: limits and budgets" width="420">
-  <img src="docs/images/panel-usage.png" alt="Usage panel: activity, tokens, models and tools" width="420">
+  <img src="docs/images/panel-limits.svg" alt="Usage panel: limits and budgets" width="420">
+  <img src="docs/images/panel-usage.svg" alt="Usage panel: activity, tokens, models and tools" width="420">
 </p>
 
 The **Usage** panel is a real side tab, not an overlay. It can be dragged to the bottom pane and reopened
@@ -71,7 +71,7 @@ from the side panel's **+** menu.
 
 ### Sidebar quota
 
-![Sidebar quota](docs/images/sidebar-quota.png)
+![Sidebar quota](docs/images/sidebar-quota.svg)
 
 An optional, compact quota block above the sidebar footer shows the remaining share of all three windows.
 The window closest to its limit also shows when it resets. Turn it on or off from the report header.
@@ -91,11 +91,11 @@ The window closest to its limit also shows when it resets. Turn it on or off fro
 - **Tools** — calls, success rate, failures and median duration per tool.
 - **Limits** — the same three Go windows and budgets, with more room than the side panel.
 
-![Usage report limits](docs/images/report-limits.png)
+![Usage report limits](docs/images/report-limits.svg)
 
 ### Console export (optional)
 
-![Console connection](docs/images/console-connect.png)
+![Console connection](docs/images/console-connect.svg)
 
 If you have a Console API key with **Usage → Read**, the report can include every device in your
 workspace and the amount the Console actually charged. The key is validated once, encrypted with

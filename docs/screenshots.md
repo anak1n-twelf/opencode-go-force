@@ -39,14 +39,14 @@ These values are illustrative and not derived from a real account.
 
 | Image | Surface | What it shows |
 | --- | --- | --- |
-| `session-header.png` | Session header | Statistics chip, Go chip and the context ring |
-| `go-popover.png` | Quota popover | The three windows, resets and the panel action |
-| `panel-limits.png` | Usage panel | Warning banner, limits, pace, budgets and usage tiles |
-| `panel-usage.png` | Usage panel | Activity, token mix, models and the range selector |
-| `sidebar-quota.png` | Sidebar | The compact remaining-quota block |
-| `usage-report.png` | Settings report | Range and measure controls, provider split, chart and totals |
-| `report-limits.png` | Settings report | Limits measure with the three windows and budgets |
-| `console-connect.png` | Settings report | Console source, connect card and privacy note |
+| `session-header.svg` | Session header | Statistics chip, Go chip and the context ring |
+| `go-popover.svg` | Quota popover | The three windows, resets and the panel action |
+| `panel-limits.svg` | Usage panel | Warning banner, limits, pace, budgets and usage tiles |
+| `panel-usage.svg` | Usage panel | Activity, token mix, models and the range selector |
+| `sidebar-quota.svg` | Sidebar | The compact remaining-quota block |
+| `usage-report.svg` | Settings report | Range and measure controls, provider split, chart and totals |
+| `report-limits.svg` | Settings report | Limits measure with the three windows and budgets |
+| `console-connect.svg` | Settings report | Console source, connect card and privacy note |
 
 ## Replacing an image
 
