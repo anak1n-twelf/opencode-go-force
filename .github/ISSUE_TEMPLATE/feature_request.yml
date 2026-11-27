@@ -1,0 +1,56 @@
+name: Feature request
+description: Suggest a new view, metric or integration.
+title: "[Feature]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea. Please describe the problem first, then the smallest useful solution. Do not include real usage data or credentials.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do that the plugin does not help with today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: What should the UI do? Where should it live (header, panel, report, command)?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Session header
+        - Usage panel
+        - Sidebar
+        - Usage report
+        - Console export
+        - Commands / settings
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: This request does not require collecting or uploading usage data to a third party.
+          required: false
