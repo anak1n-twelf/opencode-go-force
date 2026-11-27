@@ -62,7 +62,7 @@ full reload if needed. No restart of the desktop app is required.
 
 ### 4. Verify
 
-- Open **Settings → Extensions → Plugins**. The row **opencode-go-usage** appears with its switch on.
+- Open **Settings → Extensions → Plugins**. The row **@anak1n/opencode-go-usage** appears with its switch on.
 - Open a session. The statistics chip and the Go chip appear in the header.
 - Open the command palette and search for **Go usage**.
 

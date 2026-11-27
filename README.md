@@ -165,7 +165,7 @@ Edit `~/.config/opencode/opencode.jsonc`:
 The clone commands above pin the release tag. Omit `--branch v0.1.0` to track `main` instead.
 
 1. Save the config. OpenCode reloads plugins automatically.
-2. Open **Settings → Extensions → Plugins**; **opencode-go-usage** should be listed and enabled.
+2. Open **Settings → Extensions → Plugins**; **@anak1n/opencode-go-usage** should be listed and enabled.
 3. Open a session. The stats chip and the Go chip appear in the header. If you do not see them, check
    [Troubleshooting](docs/troubleshooting.md).
 

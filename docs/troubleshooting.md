@@ -3,7 +3,7 @@
 ## The plugin does not appear in Settings → Extensions → Plugins
 
 1. Confirm the path in `opencode.jsonc` points to the folder that contains `package.json` with
-   `"name": "opencode-go-usage"` and the `./gui-experimental` export.
+   `"name": "@anak1n/opencode-go-usage"` and the `./gui-experimental` export.
 2. Use forward slashes (`C:/Users/you/opencode-go-usage`) or a POSIX absolute path.
 3. Save the config and run `/reload`; OpenCode watches config files but a manual reload rules out a missed
    event.

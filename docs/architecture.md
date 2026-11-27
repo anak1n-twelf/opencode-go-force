@@ -27,7 +27,7 @@ src/gui.tsx ──────────────┐
         ├─ Style (CSS)                        ├─ Store "console-key"
         ├─ Panel "usage"                      ├─ safeStorage (DPAPI/Keychain/libsecret)
         ├─ Slot session.header ×2             ├─ fetch opencode.ai CSV
-        ├─ TitlebarItem "usage"               └─ Ipc "opencode-go-usage.console"
+        ├─ TitlebarItem "usage"               └─ Ipc "@anak1n/opencode-go-usage.console"
         ├─ MenuItem session.panel
         ├─ SettingsPage
         └─ Command ×3
@@ -37,7 +37,7 @@ The renderer calls the main process through the typed `Ipc` defined in `src/cons
 
 ```ts
 Ipc.define({
-  id: "opencode-go-usage.console",
+  id: "@anak1n/opencode-go-usage.console",
   methods: {
     status,
     connect,       // validate + encrypt + store
