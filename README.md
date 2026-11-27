@@ -4,7 +4,7 @@
 
 **Live OpenCode Go limits, quota pace and token analytics, inside OpenCode Desktop.**
 
-*May the quota be with you.*
+*May the usage be with you.*
 
 [![CI](https://github.com/anak1n-twelf/opencode-go-force/actions/workflows/ci.yml/badge.svg)](https://github.com/anak1n-twelf/opencode-go-force/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
