@@ -183,7 +183,8 @@ Guía completa: [docs/installation.md](docs/installation.md).
 - **Local primero.** Límites y estadísticas vienen del servidor de OpenCode en tu máquina. El plugin no
   tiene servidor remoto, analítica ni pings de actualización.
 - **Sin credenciales en el repo.** Código, tests, CI y capturas no contienen claves, tokens, ids de cuenta,
-  títulos de sesión ni rutas personales. Las capturas usan datos ficticios.
+  títulos de sesión ni rutas personales. Las capturas de funciones usan datos ficticios; la imagen inicial
+  del informe es una captura real agregada del workspace del autor, sin claves, prompts ni nombres.
 - **Clave de Console.** Opcional. Se cifra con `safeStorage` (DPAPI, Keychain o libsecret), vive en el
   proceso principal y solo se envía a `opencode.ai`. Sin llavero, el plugin no la guarda.
 - **Exportaciones** en memoria por periodo; se limpian al desconectar o cambiar la clave.

@@ -191,7 +191,9 @@ More detail: [Installation guide](docs/installation.md).
 - **Local first.** Limits and statistics come from the OpenCode server running on your machine. The
   plugin has no remote server, no analytics and no update pings.
 - **No credentials in this repository.** The source, tests, CI and screenshots contain no API keys,
-  tokens, account IDs, session titles or personal paths. Screenshots use synthetic demo data.
+  tokens, account IDs, session titles or personal paths. Feature screenshots use synthetic data; the
+  initial report image is a real aggregate capture from the maintainer's workspace, with no keys, prompts
+  or member names.
 - **Console key.** Optional. It is encrypted with Electron `safeStorage` (DPAPI on Windows, Keychain on
   macOS, libsecret on Linux), kept in the main process, and sent only to `opencode.ai`. Without a working
   keychain the plugin refuses to store it.

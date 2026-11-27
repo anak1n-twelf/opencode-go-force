@@ -101,7 +101,11 @@ response bodies.
 
 ## Screenshots and demo data
 
-Every image in `docs/images/` was produced with synthetic demo data:
+Most images in `docs/images/` use synthetic demo data. The initial report image, `usage-report.svg`, is a
+real aggregate Console capture supplied by the maintainer: it shows workspace totals but no API keys,
+prompts, session titles, member names or personal paths.
+
+The other synthetic images use:
 
 - a fictional workspace (`Acme`);
 - fictional limits, budgets, tokens, costs, models, tool counts and reset times;
