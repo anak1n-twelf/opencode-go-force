@@ -27,7 +27,10 @@ Then:
 The initial report image was captured normally from the maintainer's Console; the Windows taskbar was
 cropped, and the image is a single WebP payload like the others.
 
-The image padding and borders are added for the README; the UI itself is not retouched.
+The image padding and borders are added for the README; the UI itself is not retouched, with one exception:
+when the monthly centre pie was added, the Go ring in `session-header.svg` was redrawn from the plugin's own
+SVG geometry (16 px box, radius 7, 2 px stroke, a 3.75 px centre pie) at the capture's scale, with colors
+sampled from the capture. The rest of that image is the original capture.
 
 The files are SVGs with an optimized **WebP** payload embedded as a data URI. That keeps the whole set around
 350 KB instead of 2.6 MB while GitHub renders each one as a normal image. The source PNGs are not committed;
@@ -54,7 +57,7 @@ session titles.
 
 | Image | Surface | What it shows |
 | --- | --- | --- |
-| `session-header.svg` | Session header | Statistics chip, Go chip and the context ring |
+| `session-header.svg` | Session header | Statistics chip, Go chip (5-hour ring, monthly centre pie) and the context ring |
 | `go-popover.svg` | Quota popover | The three windows, resets and the panel action |
 | `panel-limits.svg` | Usage panel | Warning banner, limits, pace, budgets and usage tiles |
 | `panel-usage.svg` | Usage panel | Activity, token mix, models and the range selector |

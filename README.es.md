@@ -36,8 +36,9 @@ Dos chips junto al anillo de contexto de OpenCode:
 
 - **Estadísticas de sesión** — turnos, pasos y tokens por segundo en vivo. Al pulsarlo: tiempo del modelo,
   tiempo de herramientas, TTFT medio y TPS de la última respuesta y de toda la sesión.
-- **Cuota Go** — la ventana más ajustada como anillo compacto y porcentaje. El color pasa de normal a aviso
-  y a peligro conforme se llena.
+- **Cuota Go** — anillo compacto y porcentaje. El anillo es la ventana más ajustada entre la de 5 horas y la
+  semanal, y un pequeño sector en su centro es la mensual. El color pasa de normal a aviso y a peligro conforme
+  se llena cada ventana. En la cabecera del informe eliges si muestra lo usado o lo restante.
 
 En cabeceras estrechas solo quedan el icono y el anillo.
 
@@ -72,9 +73,9 @@ desde el menú **+**.
 
 ![Cuota en la barra lateral](docs/images/sidebar-quota.svg)
 
-Bloque compacto sobre el pie de la barra lateral con el porcentaje restante de las tres ventanas. La ventana
-más cercana al límite muestra también cuándo se reinicia. Se activa o desactiva desde la cabecera del
-informe.
+Bloque compacto sobre el pie de la barra lateral con el porcentaje restante (o usado, si lo prefieres) de las tres ventanas. La ventana
+más cercana al límite muestra también cuándo se reinicia. Se activa o desactiva, y se elige usado o
+restante, desde la cabecera del informe.
 
 ### Informe completo
 

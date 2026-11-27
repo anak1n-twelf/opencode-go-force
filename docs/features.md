@@ -46,7 +46,10 @@ events.
 
 ### Go quota chip
 
-The right chip shows the **tightest** Go window: a 16 px ring plus `Go 42%`. “Tightest” means, in order:
+The right chip is a 16 px ring, the size of OpenCode's context ring, plus `Go 42%`. The ring and its label are
+the **tightest** of the 5-hour and weekly windows; a small pie in the ring's centre is the monthly window, so
+all three are in view without a second chip. If any window is limited, the label reads `Go limit`. “Tightest”
+means, in order:
 
 1. a window that is already limited,
 2. the window with the highest warning level,
@@ -60,6 +63,10 @@ Colors:
 | 0 | Below 75% and no projected exhaustion | Calm |
 | 1 | At least 75%, or at least 50% with a projected exhaustion | Warning |
 | 2 | At least 90%, or limited | Danger |
+
+The ring and the centre pie each take their own window's color. With **Header chip: Remaining** in the report
+header, the ring, the pie and the label show the share left instead (`Go 58% left`); the colors still follow
+what is used, so a warning means the same in either mode.
 
 When the header is compact, both chips keep their icon/ring and hide their labels. The chip is a native
 ghost button and keeps keyboard focus and screen-reader labels.
@@ -157,9 +164,10 @@ The footer shows how long ago the reading was updated.
 
 ![Sidebar quota](images/sidebar-quota.svg)
 
-The compact block above the sidebar footer shows **Remaining** quota for all three windows. The window
-closest to its limit also shows its reset countdown. Colors turn warning at 30% remaining and danger at
-10%. It is placed in the sidebar flow by the plugin, not overlaid on the session list.
+The compact block above the sidebar footer shows **Remaining** quota for all three windows (or **Used**, with
+**Sidebar: Used** in the report header). The window
+closest to its limit also shows its reset countdown. Colors follow what is used in either mode: warning
+from 70% used (30% left) and danger from 90% used. It is placed in the sidebar flow by the plugin, not overlaid on the session list.
 
 Turn it on or off with **Show quota in sidebar** in the report header. The preference is stored in
 OpenCode's global plugin store and follows you across windows.
