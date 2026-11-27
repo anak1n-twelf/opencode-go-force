@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## Unreleased
 
+### Added
+
+- **Chip number** in the report header: the header chip's percentage reads the monthly window (the centre
+  pie) by default, or the ring's 5-hour/weekly window. The ring itself is unchanged.
+
 ## 0.2.0 - 2026-11-27
 
 *May the quota be with you.*

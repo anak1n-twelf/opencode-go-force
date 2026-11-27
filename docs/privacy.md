@@ -81,7 +81,7 @@ storage; remove it from the report first if you want it gone at once.
 | Key | Value | Where |
 | --- | --- | --- |
 | `plugin.@anak1n/opencode-go-force.sidebarPreferences` | `{ "showQuota": boolean }` | OpenCode global plugin storage |
-| `plugin.@anak1n/opencode-go-force.displayPreferences` | `{ "chip": "used" \| "remaining", "sidebar": "used" \| "remaining" }` | OpenCode global plugin storage |
+| `plugin.@anak1n/opencode-go-force.displayPreferences` | `{ "chip": "used" \| "remaining", "sidebar": "used" \| "remaining", "number"?: "monthly" \| "short" }` | OpenCode global plugin storage |
 | Console key | Encrypted bytes | OpenCode plugin storage (main process) |
 | Report exports | Parsed statistics | RAM only, cleared on reload/disconnect |
 | Limits/stats readings | Numbers | RAM only |

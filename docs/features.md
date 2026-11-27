@@ -46,9 +46,11 @@ events.
 
 ### Go quota chip
 
-The right chip is a 16 px ring, the size of OpenCode's context ring, plus `Go 42%`. The ring and its label are
-the **tightest** of the 5-hour and weekly windows; a small pie in the ring's centre is the monthly window, so
-all three are in view without a second chip. If any window is limited, the label reads `Go limit`. “Tightest”
+The right chip is a 16 px ring, the size of OpenCode's context ring, plus `Go 42%`. The ring is the **tightest**
+of the 5-hour and weekly windows; a small pie in the ring's centre is the monthly window, so all three are in
+view without a second chip. The label's number reads the monthly window by default (**Chip number: Monthly**
+in the report header), or the ring's window (**Chip number: 5h / weekly**). If any window is limited, the
+label reads `Go limit`. “Tightest”
 means, in order:
 
 1. a window that is already limited,

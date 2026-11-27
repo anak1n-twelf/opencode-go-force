@@ -352,15 +352,29 @@ export function UsageReport() {
           />
           <For each={["chip", "sidebar"] as const}>
             {(place) => (
-              <div class="gr-display-choice">
-                <span>{ctx.t(`display.${place}`)}</span>
-                <Segmented
-                  label={ctx.t(`display.${place}`)}
-                  value={ctx.stores.displayPreferences.value[place]}
-                  onChange={(value) => ctx.stores.displayPreferences.set({ ...ctx.stores.displayPreferences.value, [place]: value })}
-                  options={(["used", "remaining"] as const).map((value) => ({ value, label: ctx.t(`display.${value}`) }))}
-                />
-              </div>
+              <>
+                <div class="gr-display-choice">
+                  <span>{ctx.t(`display.${place}`)}</span>
+                  <Segmented
+                    label={ctx.t(`display.${place}`)}
+                    value={ctx.stores.displayPreferences.value[place]}
+                    onChange={(value) => ctx.stores.displayPreferences.set({ ...ctx.stores.displayPreferences.value, [place]: value })}
+                    options={(["used", "remaining"] as const).map((value) => ({ value, label: ctx.t(`display.${value}`) }))}
+                  />
+                </div>
+                {/* Which window the chip's number reads, next to the chip's other choice. */}
+                <Show when={place === "chip"}>
+                  <div class="gr-display-choice">
+                    <span>{ctx.t("display.number")}</span>
+                    <Segmented
+                      label={ctx.t("display.number")}
+                      value={ctx.stores.displayPreferences.value.number ?? "monthly"}
+                      onChange={(value) => ctx.stores.displayPreferences.set({ ...ctx.stores.displayPreferences.value, number: value })}
+                      options={(["monthly", "short"] as const).map((value) => ({ value, label: ctx.t(`display.number.${value}`) }))}
+                    />
+                  </div>
+                </Show>
+              </>
             )}
           </For>
         </div>

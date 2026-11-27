@@ -16,10 +16,15 @@ const definition = Plugin.define({
   stores: {
     sidebarPreferences: Store.global(Schema.Struct({ showQuota: Schema.Boolean }), { showQuota: true }),
     // What the header chip and the sidebar quota show. A store of its own, so `sidebarPreferences` stored by
-    // earlier versions still decode. The defaults are what each showed before the choice existed.
+    // earlier versions still decode. The defaults are what each showed before the choice existed. `number` came
+    // in 0.3.0, optional so 0.2.0's stored value still decodes; absent means the monthly window.
     displayPreferences: Store.global(
-      Schema.Struct({ chip: Schema.Literals(["used", "remaining"]), sidebar: Schema.Literals(["used", "remaining"]) }),
-      { chip: "used", sidebar: "remaining" },
+      Schema.Struct({
+        chip: Schema.Literals(["used", "remaining"]),
+        sidebar: Schema.Literals(["used", "remaining"]),
+        number: Schema.optional(Schema.Literals(["monthly", "short"])),
+      }),
+      { chip: "used", sidebar: "remaining", number: "monthly" },
     ),
   },
   // The Console key and the export call live in the main process; see main.ts.

@@ -57,7 +57,7 @@ session titles.
 
 | Image | Surface | What it shows |
 | --- | --- | --- |
-| `session-header.svg` | Session header | Statistics chip, Go chip (5-hour ring, monthly centre pie) and the context ring |
+| `session-header.svg` | Session header | Statistics chip, Go chip (5-hour ring, monthly centre pie; shown with **Chip number: 5h / weekly**) and the context ring |
 | `go-popover.svg` | Quota popover | The three windows, resets and the panel action |
 | `panel-limits.svg` | Usage panel | Warning banner, limits, pace, budgets and usage tiles |
 | `panel-usage.svg` | Usage panel | Activity, token mix, models and the range selector |

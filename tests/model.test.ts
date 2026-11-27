@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 import {
+  chipNumberWindow,
   chipReadings,
   duration,
   fillDays,
@@ -129,6 +130,12 @@ test("the header chip rings the tighter short window and keeps the month in its 
   // The month is the fullest here, yet the ring stays on the short windows: the centre carries the month.
   assert.equal(short?.key, "weekly")
   assert.equal(month?.key, "monthly")
+  // The chip's number reads the month by default, or the ring's window when chosen.
+  assert.equal(chipNumberWindow({ short, month }, "monthly")?.key, "monthly")
+  assert.equal(chipNumberWindow({ short, month }, "short")?.key, "weekly")
+  // A missing reading falls back to the other window rather than leaving the chip blank.
+  assert.equal(chipNumberWindow({ short }, "monthly")?.key, "weekly")
+  assert.equal(chipNumberWindow({ month }, "short")?.key, "monthly")
 })
 
 test("draws the monthly centre as a pie sector from 12 o'clock", () => {

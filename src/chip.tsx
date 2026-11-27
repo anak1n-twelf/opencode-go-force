@@ -1,7 +1,7 @@
 import { usePlugin, type SlotMap } from "@opencode/plugin/gui"
 import { createEffect, createMemo, createSignal, createUniqueId, For, onCleanup, Show } from "solid-js"
 import type definition from "./gui"
-import { chipReadings, duration, sectorPath, shownPercent, viewWindows, type WindowView } from "./model"
+import { chipNumberWindow, chipReadings, duration, sectorPath, shownPercent, viewWindows, type WindowView } from "./model"
 import { hold, limitsFor, SLOW } from "./store"
 
 /**
@@ -57,6 +57,7 @@ export function HeaderChip(props: { input: SlotMap["session.header"]; onOpen: ()
   const windows = createMemo(() => viewWindows(info(), now()))
   const readings = createMemo(() => chipReadings(windows()))
   const mode = () => ctx.stores.displayPreferences.value.chip
+  const numberChoice = () => ctx.stores.displayPreferences.value.number ?? "monthly"
   const popupId = `gu-usage-summary-${createUniqueId()}`
   const [pinned, setPinned] = createSignal(false)
   let popup: HTMLDivElement | undefined
@@ -91,10 +92,12 @@ export function HeaderChip(props: { input: SlotMap["session.header"]; onOpen: ()
         // Either window at its limit is the news; the text and colour then speak for the whole plan.
         const limited = () => view().limited || !!month()?.limited
         const level = () => Math.max(view().level, month()?.level ?? 0)
+        // The number reads the monthly window (the centre pie) by default, or the ring's 5-hour/weekly window.
+        const numbered = () => chipNumberWindow(readings(), numberChoice()) ?? view()
         const label = () =>
           limited()
             ? ctx.t("chip.limited")
-            : ctx.t(mode() === "used" ? "chip.label" : "chip.labelLeft", { percent: Math.round(shownPercent(view(), mode())) })
+            : ctx.t(mode() === "used" ? "chip.label" : "chip.labelLeft", { percent: Math.round(shownPercent(numbered(), mode())) })
         return (
         <>
           <ctx.ui.Tooltip

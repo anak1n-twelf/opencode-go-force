@@ -39,8 +39,9 @@ Two chips sit beside OpenCode's context ring:
 - **Session statistics** — turns, steps, live tokens per second. Click it for LLM time, tool time, average
   time to first token and both the last-answer and whole-session TPS.
 - **Go quota** — a compact ring and a percentage. The ring is the tighter of the 5-hour and weekly windows,
-  and a small pie in its centre is the monthly one. Colors move from calm to warning to danger as each window
-  fills. Choose in the report header whether it shows the share used or the share left.
+  and a small pie in its centre is the monthly one; the percentage reads the monthly window by default.
+  Colors move from calm to warning to danger as each window fills. Choose in the report header which window
+  the number reads and whether it shows the share used or the share left.
 
 Both respect the compact header: only the icon and ring remain when there is no room for labels.
 

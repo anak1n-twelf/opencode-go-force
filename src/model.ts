@@ -135,6 +135,14 @@ export function chipReadings(windows: readonly WindowView[]) {
   }
 }
 
+/** Which window the header chip's number reads: the monthly one (the centre pie) or the ring's 5-hour/weekly one. */
+export type ChipNumber = "monthly" | "short"
+
+/** The window behind the chip's number; when the chosen one has no reading, the other one. */
+export function chipNumberWindow(readings: { short?: WindowView; month?: WindowView }, choice: ChipNumber) {
+  return choice === "monthly" ? (readings.month ?? readings.short) : (readings.short ?? readings.month)
+}
+
 /** SVG path of a pie sector from 12 o'clock, clockwise, `percent` of a full turn; a full disc at 100. */
 export function sectorPath(cx: number, cy: number, r: number, percent: number) {
   const share = clamp(percent) / 100
