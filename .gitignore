@@ -1,0 +1,15 @@
+node_modules/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+
+.DS_Store
+Thumbs.db
+
+.vscode/
+.idea/
+
+docs/.demo/
+docs/images/raw/

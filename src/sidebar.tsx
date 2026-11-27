@@ -1,0 +1,97 @@
+import { usePlugin } from "@opencode/plugin/gui"
+import { createEffect, createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js"
+import { Portal } from "solid-js/web"
+import type definition from "./gui"
+import { duration, tightest, viewWindows } from "./model"
+import { hold, limitsFor, SLOW, useUsageWorkspace } from "./store"
+
+const labels = { rolling: "5-hour", weekly: "Weekly", monthly: "Monthly" }
+const footerSelector = '[data-slot="vertical-tabs-sidebar"] [data-slot="vertical-tabs-footer"]'
+
+export function SidebarQuota() {
+  const ctx = usePlugin<typeof definition>()
+  const { server, location } = useUsageWorkspace(ctx)
+  const mount = document.createElement("div")
+  mount.className = "gu-sidebar-quota-mount"
+  const [attached, setAttached] = createSignal(false)
+
+  onMount(() => {
+    // The GUI SDK has no sidebar slot. Place the plugin-owned mount in the
+    // sidebar flow before the native footer, where the session list leaves room.
+    let footer: Element | null = null
+    let frame: number | undefined
+    const sync = () => {
+      frame = undefined
+      if (mount.isConnected && mount.nextElementSibling === footer) return
+      footer = document.querySelector(footerSelector)
+      if (footer) footer.before(mount)
+      else mount.remove()
+      setAttached(footer !== null)
+    }
+    const observer = new MutationObserver(() => {
+      if (mount.isConnected && mount.nextElementSibling === footer) return
+      if (frame === undefined) frame = requestAnimationFrame(sync)
+    })
+    observer.observe(document.body, { childList: true, subtree: true })
+    sync()
+    onCleanup(() => {
+      observer.disconnect()
+      if (frame !== undefined) cancelAnimationFrame(frame)
+      mount.remove()
+    })
+  })
+
+  const entry = createMemo(() => {
+    const current = server()
+    return attached() && current ? limitsFor({ server: current, location: location() }) : undefined
+  })
+  const [now, setNow] = createSignal(Date.now())
+  createEffect(() => {
+    const current = entry()
+    if (!current) return
+    const release = hold(current, SLOW)
+    setNow(Date.now())
+    const timer = setInterval(() => setNow(Date.now()), 30_000)
+    onCleanup(() => {
+      release()
+      clearInterval(timer)
+    })
+  })
+
+  const windows = createMemo(() => viewWindows(entry()?.state().info, now()))
+  const mostUsed = createMemo(() => tightest(windows())?.key)
+
+  return (
+    <Show when={windows().length > 0}>
+      <Portal mount={mount}>
+        <section class="gu-sidebar-quota" aria-label="OpenCode Go quota" lang="en">
+          <header>
+            <strong>OpenCode Go</strong>
+            <span>Remaining</span>
+          </header>
+          <dl>
+            <For each={windows()}>
+              {(item) => {
+                const remaining = Math.round(item.limited ? 0 : item.left)
+                const left = () => item.resetsAt - now()
+                return (
+                  <>
+                    <dt>{labels[item.key]}</dt>
+                    <dd>
+                      <Show when={mostUsed() === item.key}>
+                        <span class="gu-sidebar-reset">{left() > 0 ? `Resets in ${duration(left())}` : "Resets soon"}</span>
+                      </Show>
+                      <span class="gu-sidebar-percent" data-tone={remaining <= 10 ? "danger" : remaining <= 30 ? "warning" : undefined}>
+                        {remaining}%
+                      </span>
+                    </dd>
+                  </>
+                )
+              }}
+            </For>
+          </dl>
+        </section>
+      </Portal>
+    </Show>
+  )
+}
