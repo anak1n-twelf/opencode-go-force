@@ -13,7 +13,7 @@ OpenCode Desktop evaluates the same `dist/gui-experimental.cjs` file in two plac
 | Electron main | `main(ctx)` | Console API key storage, keychain encryption, the usage export HTTP call |
 
 The bundle declares no server part, so the Desktop app assigns the plugin id from the package name:
-`@anak1n/opencode-go-usage`.
+`@anak1n/opencode-go-force`.
 
 ```text
 src/gui.tsx ──────────────┐
@@ -27,7 +27,7 @@ src/gui.tsx ──────────────┐
         ├─ Style (CSS)                        ├─ Store "console-key"
         ├─ Panel "usage"                      ├─ safeStorage (DPAPI/Keychain/libsecret)
         ├─ Slot session.header ×2             ├─ fetch opencode.ai CSV
-        ├─ TitlebarItem "usage"               └─ Ipc "@anak1n/opencode-go-usage.console"
+        ├─ TitlebarItem "usage"               └─ Ipc "@anak1n/opencode-go-force.console"
         ├─ MenuItem session.panel
         ├─ SettingsPage
         └─ Command ×3
@@ -37,7 +37,7 @@ The renderer calls the main process through the typed `Ipc` defined in `src/cons
 
 ```ts
 Ipc.define({
-  id: "@anak1n/opencode-go-usage.console",
+  id: "@anak1n/opencode-go-force.console",
   methods: {
     status,
     connect,       // validate + encrypt + store

@@ -267,9 +267,9 @@ Error states are translated and specific:
 
 | Entry | ID | Action |
 | --- | --- | --- |
-| **Open Go usage** | `@anak1n/opencode-go-usage.open` | Opens the side panel for the current session |
-| **Refresh Go usage** | `@anak1n/opencode-go-usage.refresh` | Refreshes limits and usage |
-| **Open Go usage report** | `@anak1n/opencode-go-usage.report` | Opens Settings → Usage |
+| **Open Go usage** | `@anak1n/opencode-go-force.open` | Opens the side panel for the current session |
+| **Refresh Go usage** | `@anak1n/opencode-go-force.refresh` | Refreshes limits and usage |
+| **Open Go usage report** | `@anak1n/opencode-go-force.report` | Opens Settings → Usage |
 | **Go usage** (`+` menu) | — | Opens the side panel; shows whether it is already open |
 | **Usage** (titlebar) | — | Opens Settings → Usage |
 | **Usage** / **Limits** (Settings search) | — | Jump to the report and the limits view |

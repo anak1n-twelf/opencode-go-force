@@ -1,8 +1,8 @@
 # Installation
 
-This guide installs OpenCode Go Usage from a local clone. The plugin has no OpenCode server part: it is one
+This guide installs OpenCode Go Force from a local clone. The plugin has no OpenCode server part: it is one
 prebuilt CommonJS bundle that OpenCode Desktop loads from the folder you register. The clone commands pin
-the `v0.1.0` release; omit `--branch v0.1.0` to track `main`.
+the `v0.2.0` release; omit `--branch v0.2.0` to track `main`.
 
 ## Requirements
 
@@ -21,10 +21,10 @@ Only the Go-specific limits are empty.
 ### 1. Clone the repository
 
 ```powershell
-git clone --branch v0.1.0 https://github.com/anak1n-twelf/opencode-go-usage.git "$env:USERPROFILE\opencode-go-usage"
+git clone --branch v0.2.0 https://github.com/anak1n-twelf/opencode-go-force.git "$env:USERPROFILE\opencode-go-force"
 ```
 
-You can choose another folder, for example `D:\plugins\opencode-go-usage`. Avoid paths with `#`, `%` or
+You can choose another folder, for example `D:\plugins\opencode-go-force`. Avoid paths with `#`, `%` or
 non-ASCII characters if you want the simplest JSON escaping.
 
 ### 2. Register the plugin
@@ -36,7 +36,7 @@ Open `%USERPROFILE%\.config\opencode\opencode.jsonc` in an editor. Add the folde
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
-    "C:/Users/<you>/opencode-go-usage"
+    "C:/Users/<you>/opencode-go-force"
   ]
 }
 ```
@@ -47,7 +47,7 @@ If the array already contains plugins, keep them and add a comma:
 {
   "plugins": [
     "C:/Users/<you>/another-plugin",
-    "C:/Users/<you>/opencode-go-usage"
+    "C:/Users/<you>/opencode-go-force"
   ]
 }
 ```
@@ -62,7 +62,7 @@ full reload if needed. No restart of the desktop app is required.
 
 ### 4. Verify
 
-- Open **Settings → Extensions → Plugins**. The row **@anak1n/opencode-go-usage** appears with its switch on.
+- Open **Settings → Extensions → Plugins**. The row **@anak1n/opencode-go-force** appears with its switch on.
 - Open a session. The statistics chip and the Go chip appear in the header.
 - Open the command palette and search for **Go usage**.
 
@@ -71,7 +71,7 @@ full reload if needed. No restart of the desktop app is required.
 ### 1. Clone the repository
 
 ```bash
-git clone --branch v0.1.0 https://github.com/anak1n-twelf/opencode-go-usage.git ~/opencode-go-usage
+git clone --branch v0.2.0 https://github.com/anak1n-twelf/opencode-go-force.git ~/opencode-go-force
 ```
 
 ### 2. Register the plugin
@@ -82,7 +82,7 @@ Edit `~/.config/opencode/opencode.jsonc` (or `$XDG_CONFIG_HOME/opencode/opencode
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
-    "/home/<you>/opencode-go-usage"
+    "/home/<you>/opencode-go-force"
   ]
 }
 ```
@@ -121,7 +121,7 @@ Then sign in to a desktop session that starts the keyring, or configure KWallet.
 The repository includes `dist/gui-experimental.cjs`, so this is only needed if you change the source.
 
 ```bash
-cd ~/opencode-go-usage
+cd ~/opencode-go-force
 node --version        # must be >= 22.18
 npm ci
 npm run check
@@ -131,7 +131,7 @@ npm run build
 Windows PowerShell:
 
 ```powershell
-cd "$env:USERPROFILE\opencode-go-usage"
+cd "$env:USERPROFILE\opencode-go-force"
 node --version
 npm.cmd ci
 npm.cmd run check
@@ -149,7 +149,7 @@ The plugin can also be enabled only for one project. Add it to any `opencode.jso
 ```jsonc
 {
   "plugins": [
-    "C:/Users/<you>/opencode-go-usage"
+    "C:/Users/<you>/opencode-go-force"
   ]
 }
 ```
@@ -160,7 +160,7 @@ project entry.
 ## Update
 
 ```bash
-cd ~/opencode-go-usage
+cd ~/opencode-go-force
 git pull
 npm ci
 npm run build      # only if dist changed or you build locally
@@ -180,12 +180,15 @@ in-memory report caches; the side panel refreshes on its next poll.
 The sidebar preference is stored under the plugin's id in OpenCode's global storage. It is a single
 boolean and is inert after uninstall.
 
-## Upgrading from the unscoped package
+## Upgrading from an earlier name
 
-The npm package is now `@anak1n/opencode-go-usage`; the old unscoped name belongs to another project. The
-plugin id (and command ids) follow the package name, so a copy installed before the rename starts with a
-new id: reconnect the Console key and set the sidebar switch again. The usage data itself is read from
-OpenCode, so nothing is lost.
+In 0.2.0 the project was renamed from OpenCode Go Usage to **OpenCode Go Force**: the repository is
+`anak1n-twelf/opencode-go-force` and the npm package `@anak1n/opencode-go-force`. (Before that, the
+unscoped `opencode-go-usage` name already belonged to another project.) The plugin id and command ids follow
+the package name, so a copy installed under an earlier name starts with a new id: reconnect the Console key
+and set the sidebar and display choices again. If your clone's folder still has the old name, point your
+`opencode.jsonc` entry at wherever the new copy lives. The usage data itself is read from OpenCode, so
+nothing is lost.
 
 ## Multiple OpenCode installations
 

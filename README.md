@@ -1,21 +1,23 @@
 <div align="center">
 
-# OpenCode Go Usage
+# OpenCode Go Force
 
 **Live OpenCode Go limits, quota pace and token analytics, inside OpenCode Desktop.**
 
-[![CI](https://github.com/anak1n-twelf/opencode-go-usage/actions/workflows/ci.yml/badge.svg)](https://github.com/anak1n-twelf/opencode-go-usage/actions/workflows/ci.yml)
+*May the quota be with you.*
+
+[![CI](https://github.com/anak1n-twelf/opencode-go-force/actions/workflows/ci.yml/badge.svg)](https://github.com/anak1n-twelf/opencode-go-force/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![OpenCode Desktop](https://img.shields.io/badge/OpenCode%20Desktop-2.4.1-6f42c1)](https://opencode.ai)
 [![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-2ea44f)](#compatibility)
 
-[Features](#feature-tour) · [Install](#installation) · [Website](https://anak1n-twelf.github.io/opencode-go-usage/) · [Documentation](#documentation) · [Privacy](docs/privacy.md) · [Development](docs/development.md) · [Español](README.es.md)
+[Features](#feature-tour) · [Install](#installation) · [Website](https://anak1n-twelf.github.io/opencode-go-force/) · [Documentation](#documentation) · [Privacy](docs/privacy.md) · [Development](docs/development.md) · [Español](README.es.md)
 
 </div>
 
-![OpenCode Go Usage report](docs/images/usage-report.svg)
+![OpenCode Go Force report](docs/images/usage-report.svg)
 
-OpenCode Go Usage is a native GUI plugin for **OpenCode Desktop 2.4.1**. It puts the three OpenCode Go
+OpenCode Go Force is a native GUI plugin for **OpenCode Desktop 2.4.1**. It puts the three OpenCode Go
 usage windows in the session header, shows how fast you are consuming them, and turns the usage OpenCode
 already records into a full report with charts, breakdowns, token types, model costs and tool reliability.
 
@@ -113,7 +115,7 @@ DPAPI/Keychain/libsecret, and never exposed to the app's windows. No key is requ
 | Report header | **Show quota in sidebar** switch |
 
 Every entry follows the app language (English and Spanish are included). The plugin declares no default
-shortcut, so you can bind `@anak1n/opencode-go-usage.open` in **Settings → Shortcuts** without conflicts.
+shortcut, so you can bind `@anak1n/opencode-go-force.open` in **Settings → Shortcuts** without conflicts.
 
 ## Installation
 
@@ -128,7 +130,7 @@ shortcut, so you can bind `@anak1n/opencode-go-usage.open` in **Settings → Sho
 ### Windows (PowerShell)
 
 ```powershell
-git clone --branch v0.1.0 https://github.com/anak1n-twelf/opencode-go-usage.git "$env:USERPROFILE\opencode-go-usage"
+git clone --branch v0.2.0 https://github.com/anak1n-twelf/opencode-go-force.git "$env:USERPROFILE\opencode-go-force"
 ```
 
 Open `%USERPROFILE%\.config\opencode\opencode.jsonc` and add the folder to `plugins`:
@@ -137,7 +139,7 @@ Open `%USERPROFILE%\.config\opencode\opencode.jsonc` and add the folder to `plug
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
-    "C:/Users/<you>/opencode-go-usage"
+    "C:/Users/<you>/opencode-go-force"
   ]
 }
 ```
@@ -147,7 +149,7 @@ Use forward slashes. Keep any existing entries in the array.
 ### Linux
 
 ```bash
-git clone --branch v0.1.0 https://github.com/anak1n-twelf/opencode-go-usage.git ~/opencode-go-usage
+git clone --branch v0.2.0 https://github.com/anak1n-twelf/opencode-go-force.git ~/opencode-go-force
 ```
 
 Edit `~/.config/opencode/opencode.jsonc`:
@@ -156,24 +158,24 @@ Edit `~/.config/opencode/opencode.jsonc`:
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
-    "/home/<you>/opencode-go-usage"
+    "/home/<you>/opencode-go-force"
   ]
 }
 ```
 
 ### Verify
 
-The clone commands above pin the release tag. Omit `--branch v0.1.0` to track `main` instead.
+The clone commands above pin the release tag. Omit `--branch v0.2.0` to track `main` instead.
 
 1. Save the config. OpenCode reloads plugins automatically.
-2. Open **Settings → Extensions → Plugins**; **@anak1n/opencode-go-usage** should be listed and enabled.
+2. Open **Settings → Extensions → Plugins**; **@anak1n/opencode-go-force** should be listed and enabled.
 3. Open a session. The stats chip and the Go chip appear in the header. If you do not see them, check
    [Troubleshooting](docs/troubleshooting.md).
 
 ### Update
 
 ```bash
-cd ~/opencode-go-usage   # or %USERPROFILE%\opencode-go-usage
+cd ~/opencode-go-force   # or %USERPROFILE%\opencode-go-force
 git pull
 ```
 

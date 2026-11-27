@@ -90,7 +90,7 @@ const definition = Plugin.define({
       id: "open",
       title: ctx.t("command.open"),
       description: ctx.t("command.description"),
-      keywords: "opencode go usage limits quota subscription uso limites cuota suscripcion",
+      keywords: "opencode go force usage limits quota subscription uso limites cuota suscripcion",
       group: ctx.t("group"),
       section: "general",
       enabled: !!ctx.sessions.current(),

@@ -1,6 +1,6 @@
 {
-  "name": "@anak1n/opencode-go-usage",
-  "version": "0.1.0",
+  "name": "@anak1n/opencode-go-force",
+  "version": "0.2.0",
   "description": "OpenCode Go limits, quota and usage analytics inside OpenCode Desktop.",
   "type": "module",
   "license": "MIT",
@@ -8,13 +8,13 @@
     "access": "public"
   },
   "author": "Anak1n (https://github.com/anak1n-twelf)",
-  "homepage": "https://anak1n-twelf.github.io/opencode-go-usage/",
+  "homepage": "https://anak1n-twelf.github.io/opencode-go-force/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anak1n-twelf/opencode-go-usage.git"
+    "url": "git+https://github.com/anak1n-twelf/opencode-go-force.git"
   },
   "bugs": {
-    "url": "https://github.com/anak1n-twelf/opencode-go-usage/issues"
+    "url": "https://github.com/anak1n-twelf/opencode-go-force/issues"
   },
   "keywords": [
     "opencode",

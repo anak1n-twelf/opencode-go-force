@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 ## Unreleased
 
+## 0.2.0 - 2026-11-27
+
+*May the quota be with you.*
+
+### Changed
+
+- Renamed from OpenCode Go Usage to **OpenCode Go Force**: the repository is `anak1n-twelf/opencode-go-force`,
+  the npm package `@anak1n/opencode-go-force` and the site `anak1n-twelf.github.io/opencode-go-force`. The
+  plugin id and command ids follow the package name, so an earlier install starts with a new id: reconnect the
+  Console key and set the sidebar and display choices again.
+
 ### Added
 
 - The header chip's ring carries the monthly window as a small pie in its centre, inside the same 16px. The
@@ -14,7 +25,7 @@ All notable changes to this project are documented here. The format follows
 - Settings choices for what the header chip and the sidebar quota show: used or remaining. The warning colours
   follow what is used in either mode.
 
-### Changed
+### Fixed
 
 - The header ring is now exactly the size of OpenCode's context ring beside it (it was 1.5px narrower).
 

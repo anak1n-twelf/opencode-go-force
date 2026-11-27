@@ -3,8 +3,8 @@
 ## The plugin does not appear in Settings → Extensions → Plugins
 
 1. Confirm the path in `opencode.jsonc` points to the folder that contains `package.json` with
-   `"name": "@anak1n/opencode-go-usage"` and the `./gui-experimental` export.
-2. Use forward slashes (`C:/Users/you/opencode-go-usage`) or a POSIX absolute path.
+   `"name": "@anak1n/opencode-go-force"` and the `./gui-experimental` export.
+2. Use forward slashes (`C:/Users/you/opencode-go-force`) or a POSIX absolute path.
 3. Save the config and run `/reload`; OpenCode watches config files but a manual reload rules out a missed
    event.
 4. Check the OpenCode log (`~/.local/share/opencode/log/opencode.log` on Linux/macOS,
@@ -146,5 +146,5 @@ auth headers, prompts or file contents into a public issue.
 
 ## Still stuck?
 
-Open an issue with the [bug report template](https://github.com/anak1n-twelf/opencode-go-usage/issues/new?template=bug_report.yml).
+Open an issue with the [bug report template](https://github.com/anak1n-twelf/opencode-go-force/issues/new?template=bug_report.yml).
 Include versions and a description; replace any personal data in screenshots with synthetic values.

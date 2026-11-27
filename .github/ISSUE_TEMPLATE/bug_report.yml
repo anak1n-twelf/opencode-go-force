@@ -1,5 +1,5 @@
 name: Bug report
-description: Report something that does not work in OpenCode Go Usage.
+description: Report something that does not work in OpenCode Go Force.
 title: "[Bug]: "
 labels: ["bug", "triage"]
 body:

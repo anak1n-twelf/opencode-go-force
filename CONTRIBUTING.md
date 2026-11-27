@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for taking the time to improve OpenCode Go Usage.
+Thanks for taking the time to improve OpenCode Go Force.
 
 ## Before you start
 
@@ -13,8 +13,8 @@ Thanks for taking the time to improve OpenCode Go Usage.
 ## Development setup
 
 ```bash
-git clone https://github.com/anak1n-twelf/opencode-go-usage.git
-cd opencode-go-usage
+git clone https://github.com/anak1n-twelf/opencode-go-force.git
+cd opencode-go-force
 npm ci
 npm run check
 npm run build

@@ -1,21 +1,23 @@
 <div align="center">
 
-# OpenCode Go Usage
+# OpenCode Go Force
 
 **Límites de OpenCode Go en vivo, ritmo de cuota y analítica de tokens dentro de OpenCode Desktop.**
 
-[![CI](https://github.com/anak1n-twelf/opencode-go-usage/actions/workflows/ci.yml/badge.svg)](https://github.com/anak1n-twelf/opencode-go-usage/actions/workflows/ci.yml)
+*Que la cuota te acompañe.*
+
+[![CI](https://github.com/anak1n-twelf/opencode-go-force/actions/workflows/ci.yml/badge.svg)](https://github.com/anak1n-twelf/opencode-go-force/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![OpenCode Desktop](https://img.shields.io/badge/OpenCode%20Desktop-2.4.1-6f42c1)](https://opencode.ai)
 [![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-2ea44f)](#compatibilidad)
 
-[English](README.md) · [Español](README.es.md) · [Web](https://anak1n-twelf.github.io/opencode-go-usage/)
+[English](README.md) · [Español](README.es.md) · [Web](https://anak1n-twelf.github.io/opencode-go-force/)
 
 </div>
 
-![Informe de OpenCode Go Usage](docs/images/usage-report.svg)
+![Informe de OpenCode Go Force](docs/images/usage-report.svg)
 
-OpenCode Go Usage es un plugin GUI nativo para **OpenCode Desktop 2.4.1**. Pone las tres ventanas de uso de
+OpenCode Go Force es un plugin GUI nativo para **OpenCode Desktop 2.4.1**. Pone las tres ventanas de uso de
 OpenCode Go en la cabecera de la sesión, muestra a qué ritmo las consumes y convierte el uso que OpenCode ya
 registra en un informe con gráficas, desgloses, tipos de token, coste por modelo y fiabilidad de herramientas.
 
@@ -112,7 +114,7 @@ DPAPI/Keychain/libsecret y nunca llega a las ventanas. No hace falta clave para 
 | Ajustes | Página **Uso** con entradas **Uso** y **Límites** |
 | Cabecera del informe | Interruptor **Mostrar cuota en la barra lateral** |
 
-Los ids de comando llevan el nombre del paquete, por ejemplo `@anak1n/opencode-go-usage.open`. No hay atajo
+Los ids de comando llevan el nombre del paquete, por ejemplo `@anak1n/opencode-go-force.open`. No hay atajo
 por defecto; puedes asignarlo en **Ajustes → Atajos**.
 
 ## Instalación
@@ -127,7 +129,7 @@ por defecto; puedes asignarlo en **Ajustes → Atajos**.
 ### Windows (PowerShell)
 
 ```powershell
-git clone --branch v0.1.0 https://github.com/anak1n-twelf/opencode-go-usage.git "$env:USERPROFILE\opencode-go-usage"
+git clone --branch v0.2.0 https://github.com/anak1n-twelf/opencode-go-force.git "$env:USERPROFILE\opencode-go-force"
 ```
 
 Añade la carpeta a `%USERPROFILE%\.config\opencode\opencode.jsonc`:
@@ -136,7 +138,7 @@ Añade la carpeta a `%USERPROFILE%\.config\opencode\opencode.jsonc`:
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
-    "C:/Users/<you>/opencode-go-usage"
+    "C:/Users/<you>/opencode-go-force"
   ]
 }
 ```
@@ -146,7 +148,7 @@ Usa barras inclinadas. Conserva las entradas que ya tengas.
 ### Linux
 
 ```bash
-git clone --branch v0.1.0 https://github.com/anak1n-twelf/opencode-go-usage.git ~/opencode-go-usage
+git clone --branch v0.2.0 https://github.com/anak1n-twelf/opencode-go-force.git ~/opencode-go-force
 ```
 
 Edita `~/.config/opencode/opencode.jsonc`:
@@ -154,7 +156,7 @@ Edita `~/.config/opencode/opencode.jsonc`:
 ```jsonc
 {
   "plugins": [
-    "/home/<you>/opencode-go-usage"
+    "/home/<you>/opencode-go-force"
   ]
 }
 ```
@@ -162,15 +164,15 @@ Edita `~/.config/opencode/opencode.jsonc`:
 ### Verificar
 
 1. Guarda la configuración. OpenCode recarga los plugins solo.
-2. Abre **Ajustes → Extensiones → Plugins**; **@anak1n/opencode-go-usage** debe aparecer activo.
+2. Abre **Ajustes → Extensiones → Plugins**; **@anak1n/opencode-go-force** debe aparecer activo.
 3. Abre una sesión. Los chips de estadísticas y de Go aparecen en la cabecera.
 
-Los comandos de clonado fijan la release `v0.1.0`; quita `--branch v0.1.0` para seguir `main`.
+Los comandos de clonado fijan la release `v0.2.0`; quita `--branch v0.2.0` para seguir `main`.
 
 ### Actualizar y desinstalar
 
 ```bash
-cd ~/opencode-go-usage   # o %USERPROFILE%\opencode-go-usage
+cd ~/opencode-go-force   # o %USERPROFILE%\opencode-go-force
 git pull
 ```
 

@@ -10,8 +10,8 @@
 ## First run
 
 ```bash
-git clone https://github.com/anak1n-twelf/opencode-go-usage.git
-cd opencode-go-usage
+git clone https://github.com/anak1n-twelf/opencode-go-force.git
+cd opencode-go-force
 npm ci
 npm run check
 npm run build
@@ -20,8 +20,8 @@ npm run build
 Windows:
 
 ```powershell
-git clone https://github.com/anak1n-twelf/opencode-go-usage.git
-cd opencode-go-usage
+git clone https://github.com/anak1n-twelf/opencode-go-force.git
+cd opencode-go-force
 npm.cmd ci
 npm.cmd run check
 npm.cmd run build
@@ -32,7 +32,7 @@ Register the folder in `~/.config/opencode/opencode.jsonc` (or `%USERPROFILE%\.c
 ```jsonc
 {
   "plugins": [
-    "C:/Users/<you>/opencode-go-usage"
+    "C:/Users/<you>/opencode-go-force"
   ]
 }
 ```
@@ -174,7 +174,7 @@ notifications or API keys.
 3. `npm run build`.
 4. Run the plugin in Desktop: header chips, panel, sidebar, report, commands, Console connect/disconnect.
 5. Verify the committed `dist/` is current (`git diff --exit-code dist` after a build).
-6. Tag the release (`v0.1.0`) and push.
+6. Tag the release (`v0.2.0`) and push.
 7. Attach release notes from the changelog. If publishing to npm, `npm publish` runs the prepublish check.
 
 ## Commit style

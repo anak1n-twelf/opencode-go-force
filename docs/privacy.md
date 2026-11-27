@@ -1,6 +1,6 @@
 # Privacy and security
 
-OpenCode Go Usage is built to keep your usage data on your machine. This page lists exactly what it
+OpenCode Go Force is built to keep your usage data on your machine. This page lists exactly what it
 reads, what it stores, what leaves the computer, and how to verify it.
 
 ## Summary
@@ -80,7 +80,8 @@ storage; remove it from the report first if you want it gone at once.
 
 | Key | Value | Where |
 | --- | --- | --- |
-| `plugin.@anak1n/opencode-go-usage.sidebarPreferences` | `{ "showQuota": boolean }` | OpenCode global plugin storage |
+| `plugin.@anak1n/opencode-go-force.sidebarPreferences` | `{ "showQuota": boolean }` | OpenCode global plugin storage |
+| `plugin.@anak1n/opencode-go-force.displayPreferences` | `{ "chip": "used" \| "remaining", "sidebar": "used" \| "remaining" }` | OpenCode global plugin storage |
 | Console key | Encrypted bytes | OpenCode plugin storage (main process) |
 | Report exports | Parsed statistics | RAM only, cleared on reload/disconnect |
 | Limits/stats readings | Numbers | RAM only |
