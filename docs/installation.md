@@ -2,7 +2,7 @@
 
 This guide installs OpenCode Go Force from a local clone. The plugin has no OpenCode server part: it is one
 prebuilt CommonJS bundle that OpenCode Desktop loads from the folder you register. The clone commands pin
-the `v0.2.0` release; omit `--branch v0.2.0` to track `main`.
+the `v0.3.0` release; omit `--branch v0.3.0` to track `main`.
 
 ## Requirements
 
@@ -21,7 +21,7 @@ Only the Go-specific limits are empty.
 ### 1. Clone the repository
 
 ```powershell
-git clone --branch v0.2.0 https://github.com/anak1n-twelf/opencode-go-force.git "$env:USERPROFILE\opencode-go-force"
+git clone --branch v0.3.0 https://github.com/anak1n-twelf/opencode-go-force.git "$env:USERPROFILE\opencode-go-force"
 ```
 
 You can choose another folder, for example `D:\plugins\opencode-go-force`. Avoid paths with `#`, `%` or
@@ -71,7 +71,7 @@ full reload if needed. No restart of the desktop app is required.
 ### 1. Clone the repository
 
 ```bash
-git clone --branch v0.2.0 https://github.com/anak1n-twelf/opencode-go-force.git ~/opencode-go-force
+git clone --branch v0.3.0 https://github.com/anak1n-twelf/opencode-go-force.git ~/opencode-go-force
 ```
 
 ### 2. Register the plugin

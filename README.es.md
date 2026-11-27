@@ -130,7 +130,7 @@ por defecto; puedes asignarlo en **Ajustes → Atajos**.
 ### Windows (PowerShell)
 
 ```powershell
-git clone --branch v0.2.0 https://github.com/anak1n-twelf/opencode-go-force.git "$env:USERPROFILE\opencode-go-force"
+git clone --branch v0.3.0 https://github.com/anak1n-twelf/opencode-go-force.git "$env:USERPROFILE\opencode-go-force"
 ```
 
 Añade la carpeta a `%USERPROFILE%\.config\opencode\opencode.jsonc`:
@@ -149,7 +149,7 @@ Usa barras inclinadas. Conserva las entradas que ya tengas.
 ### Linux
 
 ```bash
-git clone --branch v0.2.0 https://github.com/anak1n-twelf/opencode-go-force.git ~/opencode-go-force
+git clone --branch v0.3.0 https://github.com/anak1n-twelf/opencode-go-force.git ~/opencode-go-force
 ```
 
 Edita `~/.config/opencode/opencode.jsonc`:
@@ -168,7 +168,7 @@ Edita `~/.config/opencode/opencode.jsonc`:
 2. Abre **Ajustes → Extensiones → Plugins**; **@anak1n/opencode-go-force** debe aparecer activo.
 3. Abre una sesión. Los chips de estadísticas y de Go aparecen en la cabecera.
 
-Los comandos de clonado fijan la release `v0.2.0`; quita `--branch v0.2.0` para seguir `main`.
+Los comandos de clonado fijan la release `v0.3.0`; quita `--branch v0.3.0` para seguir `main`.
 
 ### Actualizar y desinstalar
 

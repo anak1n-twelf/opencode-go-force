@@ -1,6 +1,6 @@
 {
   "name": "@anak1n/opencode-go-force",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "OpenCode Go limits, quota and usage analytics inside OpenCode Desktop.",
   "type": "module",
   "license": "MIT",

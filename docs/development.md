@@ -174,7 +174,7 @@ notifications or API keys.
 3. `npm run build`.
 4. Run the plugin in Desktop: header chips, panel, sidebar, report, commands, Console connect/disconnect.
 5. Verify the committed `dist/` is current (`git diff --exit-code dist` after a build).
-6. Tag the release (`v0.2.0`) and push.
+6. Tag the release (`v0.3.0`) and push.
 7. Attach release notes from the changelog. If publishing to npm, `npm publish` runs the prepublish check.
 
 ## Commit style

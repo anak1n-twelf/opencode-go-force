@@ -131,7 +131,7 @@ shortcut, so you can bind `@anak1n/opencode-go-force.open` in **Settings → Sho
 ### Windows (PowerShell)
 
 ```powershell
-git clone --branch v0.2.0 https://github.com/anak1n-twelf/opencode-go-force.git "$env:USERPROFILE\opencode-go-force"
+git clone --branch v0.3.0 https://github.com/anak1n-twelf/opencode-go-force.git "$env:USERPROFILE\opencode-go-force"
 ```
 
 Open `%USERPROFILE%\.config\opencode\opencode.jsonc` and add the folder to `plugins`:
@@ -150,7 +150,7 @@ Use forward slashes. Keep any existing entries in the array.
 ### Linux
 
 ```bash
-git clone --branch v0.2.0 https://github.com/anak1n-twelf/opencode-go-force.git ~/opencode-go-force
+git clone --branch v0.3.0 https://github.com/anak1n-twelf/opencode-go-force.git ~/opencode-go-force
 ```
 
 Edit `~/.config/opencode/opencode.jsonc`:
@@ -166,7 +166,7 @@ Edit `~/.config/opencode/opencode.jsonc`:
 
 ### Verify
 
-The clone commands above pin the release tag. Omit `--branch v0.2.0` to track `main` instead.
+The clone commands above pin the release tag. Omit `--branch v0.3.0` to track `main` instead.
 
 1. Save the config. OpenCode reloads plugins automatically.
 2. Open **Settings → Extensions → Plugins**; **@anak1n/opencode-go-force** should be listed and enabled.
