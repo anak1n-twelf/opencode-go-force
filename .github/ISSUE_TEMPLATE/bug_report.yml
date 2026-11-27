@@ -1,0 +1,103 @@
+name: Bug report
+description: Report something that does not work in OpenCode Go Usage.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Do not include API keys, account IDs, prompts, session titles, personal paths or screenshots of real usage. Use synthetic data or crop the image.
+
+  - type: input
+    id: desktop
+    attributes:
+      label: OpenCode Desktop version
+      description: Settings → About, or the installer version.
+      placeholder: "2.4.1"
+    validations:
+      required: true
+
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin version or commit
+      placeholder: "0.1.0 (abc1234)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows 11
+        - Windows 10
+        - Ubuntu / Debian
+        - Fedora / RHEL
+        - Other Linux
+        - macOS
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - Installation / plugin not listed
+        - Session header chips
+        - Quota popover
+        - Usage side panel
+        - Sidebar quota
+        - Usage report
+        - Console export
+        - Commands / menus
+        - Build / development
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Describe the behavior. Include the exact text of any error.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. See ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: DevTools console errors or OpenCode log lines. Redact keys, prompts and paths.
+      render: shell
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I removed API keys, account IDs, personal paths, prompts and session titles from this report.
+          required: true
+        - label: Any screenshot uses synthetic data or is cropped to the plugin UI.
+          required: true
