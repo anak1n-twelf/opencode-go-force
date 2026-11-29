@@ -6,11 +6,20 @@ All notable changes to this project are documented here. The format follows
 
 ## Unreleased
 
+### Added
+
+- The side panel's activity section is a GitHub-style year heatmap again, merging this PC's local stats with the
+  Console export's daily request counts without double-counting overlapping days.
+- Compact model rows sort by the tokens actually used in the period, not by step count; reused cache reads do not
+  count as usage.
+
 ### Fixed
 
 - The usage chart's crosshair and tooltip now follow the pointer. Hovering measured the hit rectangle, which
   already starts at the left padding, and then subtracted that padding again, so the highlighted point sat 48px
   behind the cursor.
+- The activity grid no longer ends in a lone square when today is the only day of its week (e.g. on a Sunday).
+  That trailing column is hidden; its steps still count in the total.
 
 ## 0.3.0 - 2026-11-27
 

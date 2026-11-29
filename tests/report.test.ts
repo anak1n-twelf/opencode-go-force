@@ -10,9 +10,11 @@ import {
   listValuation,
   listValue,
   modelRows,
+  modelUsageTokens,
   monotonePath,
   niceTicks,
   providerSeries,
+  sortModelsByUsage,
   totals,
   variantSummary,
 } from "../src/report-model.ts"
@@ -112,6 +114,27 @@ test("counts only the people with usage inside the range", () => {
   const outside = `${CSV}\r\n2026-10-01,member,user_9,Old Member,opencode,claude-haiku-5-5,3,10,10,0,0,0,100,0.000001`
   assert.equal(exportToStats(parseExport(outside), "7d", now).whole.sessions, 2)
 })
+test("compact model rows sort by period tokens, not steps", () => {
+  const models = [
+    {
+      model: { providerID: "opencode", id: "many-steps" },
+      steps: 100,
+      tokens: { input: 100, output: 0, reasoning: 0, cache: { read: 999, write: 0 } },
+      cost: 0,
+    },
+    {
+      model: { providerID: "opencode", id: "heavy" },
+      steps: 2,
+      tokens: { input: 1000, output: 100, reasoning: 0, cache: { read: 500, write: 50 } },
+      cost: 0,
+    },
+  ]
+  const groups = groupModels(models as never)
+  assert.equal(modelUsageTokens(groups.find((group) => group.id === "many-steps")!), 100)
+  assert.equal(modelUsageTokens(groups.find((group) => group.id === "heavy")!), 1150)
+  assert.deepEqual(sortModelsByUsage(groups).map((group) => group.id), ["heavy", "many-steps"])
+})
+
 test("one row per model, whichever providers and variants it ran through", () => {
   // The shape the server reported: hy4-flash-free split three ways.
   const usage = (providerID: string, id: string, variant: string, steps: number, input: number, cost = 0) => ({

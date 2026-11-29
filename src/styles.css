@@ -12,6 +12,12 @@
   --gu-danger: var(--v2-state-fg-danger, #f16d6d);
   --gu-success: var(--v2-state-fg-success, #58c98b);
   --gu-hover: var(--v2-overlay-simple-overlay-hover, rgb(255 255 255 / 0.06));
+  /* Contribution-graph ramp, from an empty square to a full day. */
+  --gu-heat-0: var(--gu-track);
+  --gu-heat-1: color-mix(in srgb, var(--gu-success) 28%, var(--gu-track));
+  --gu-heat-2: color-mix(in srgb, var(--gu-success) 52%, var(--gu-track));
+  --gu-heat-3: color-mix(in srgb, var(--gu-success) 76%, var(--gu-track));
+  --gu-heat-4: var(--gu-success);
 }
 
 /* Text-only quota above the native sidebar shortcuts. */
@@ -697,28 +703,158 @@
   line-height: 18px;
 }
 
-.gu-activity {
+/* GitHub-style contribution graph */
+
+.gu-activity-total {
+  margin-left: 8px;
+  color: var(--gu-faint);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.gu-heatmap {
+  --gu-heat-gap: clamp(1px, 0.28cqw, 3px);
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* The same fluid week grid is used for month labels and squares, so they stay aligned at any pane width. */
+.gu-heatmap-months {
+  display: grid;
+  grid-template-columns: repeat(var(--gu-weeks, 52), minmax(0, 1fr));
+  gap: var(--gu-heat-gap);
+  width: calc(100% - 22px);
+  height: 12px;
+  margin-left: 22px;
+  color: var(--gu-faint);
+  font-size: clamp(8px, 1.1cqw, 10px);
+  line-height: 12px;
+}
+
+.gu-heatmap-months > span {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.gu-heatmap-body {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  padding-left: 22px;
+}
+
+.gu-heatmap-days {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: grid;
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  gap: var(--gu-heat-gap);
+  width: 18px;
+  min-height: 0;
+  color: var(--gu-faint);
+  font-size: 9px;
+  line-height: 11px;
+}
+
+.gu-heatmap-days > span {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
+  min-height: 0;
+  overflow: hidden;
+  line-height: 1;
+}
+
+.gu-heatmap-grid {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: repeat(var(--gu-weeks, 52), minmax(0, 1fr));
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  grid-auto-flow: column;
+  gap: var(--gu-heat-gap);
+  align-items: stretch;
+  aspect-ratio: var(--gu-weeks, 52) / 7;
+}
+
+.gu-heatmap-week {
+  display: contents;
+}
+
+.gu-heatmap-cell,
+.gu-heatmap-legend i {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  border-radius: 2px;
+  background: var(--gu-heat-0);
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--gu-border) 50%, transparent);
+}
+
+.gu-heatmap [data-level="1"] { background: var(--gu-heat-1); }
+.gu-heatmap [data-level="2"] { background: var(--gu-heat-2); }
+.gu-heatmap [data-level="3"] { background: var(--gu-heat-3); }
+.gu-heatmap [data-level="4"] { background: var(--gu-heat-4); }
+
+.gu-heatmap-cell[data-outside] {
+  background: transparent;
+  box-shadow: none;
+}
+
+.gu-heatmap-cell:not([data-outside]):hover {
+  box-shadow: inset 0 0 0 1px var(--gu-text);
+}
+
+.gu-heatmap-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  margin-top: 8px;
+}
+
+.gu-heatmap-source {
+  color: var(--gu-faint);
+  font-size: 10px;
+  line-height: 12px;
+}
+
+.gu-heatmap-connect {
+  padding: 0;
+  cursor: pointer;
+  color: var(--gu-muted);
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 10px;
+  line-height: 12px;
+  text-decoration: underline dotted color-mix(in srgb, var(--gu-muted) 60%, transparent);
+  text-underline-offset: 2px;
+}
+
+.gu-heatmap-connect:hover {
+  color: var(--gu-text);
+}
+
+.gu-heatmap-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
   gap: 3px;
-  height: 56px;
+  margin-left: auto;
+  color: var(--gu-muted);
+  font-size: 10px;
+  line-height: 12px;
 }
 
-.gu-activity-bar {
-  flex: 1;
-  min-width: 3px;
-  border-radius: 3px 3px 1px 1px;
-  background: var(--gu-fill);
-  transition: background-color 0.15s ease;
+.gu-heatmap-legend i {
+  width: 9px;
+  height: 9px;
 }
 
-.gu-activity-bar[data-empty] {
-  background: var(--gu-track);
-}
-
-.gu-activity-bar:hover {
-  background: var(--gu-text);
-}
+.gu-heatmap-legend > span:first-child { margin-right: 3px; }
+.gu-heatmap-legend > span:last-child { margin-left: 3px; }
 
 .gu-stack {
   display: flex;

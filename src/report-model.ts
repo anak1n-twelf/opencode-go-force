@@ -214,6 +214,16 @@ export function groupModels(models: readonly SessionStatsModelUsage[]): ModelGro
   })
 }
 
+/** Tokens shown in the compact Models rows: everything except reused cache reads. */
+export const modelUsageTokens = (model: Pick<ModelGroup, "tokens">) =>
+  model.tokens.input + model.tokens.output + model.tokens.reasoning + model.tokens.cache.write
+
+/** Most used first for the selected period; steps only break a token tie. */
+export const sortModelsByUsage = (models: readonly ModelGroup[]) =>
+  [...models].sort((a, b) =>
+    modelUsageTokens(b) - modelUsageTokens(a) || b.steps - a.steps || a.id.localeCompare(b.id),
+  )
+
 /** "High 266 · Default 238": a model's steps per variant, as the model picker names its variants. */
 export function variantSummary(variants: ModelGroup["variants"], count: (value: number) => string) {
   return variants.map((variant) => `${variant.name.charAt(0).toUpperCase()}${variant.name.slice(1)} ${count(variant.steps)}`).join(" · ")

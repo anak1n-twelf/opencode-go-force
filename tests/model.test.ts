@@ -1,10 +1,13 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 import {
+  activityWeeks,
   chipNumberWindow,
   chipReadings,
   duration,
   fillDays,
+  fillUtcDays,
+  mergeActivityDays,
   rangeBounds,
   sectorPath,
   shownPercent,
@@ -89,6 +92,77 @@ test("fills every day of a range, zero where nothing ran", () => {
   assert.equal(days[days.length - 1]!.date, "2026-11-25")
   const today = rangeBounds("today", now)
   assert.equal(new Date(today.from).getHours(), 0)
+})
+
+test("fills Console-style UTC days across month boundaries", () => {
+  const days = fillUtcDays(
+    [{ date: "2026-11-01", steps: 4 }],
+    Date.parse("2026-10-31T12:00:00Z"),
+    Date.parse("2026-11-01T12:00:00Z"),
+  )
+  assert.deepEqual(days, [{ date: "2026-10-31", steps: 0 }, { date: "2026-11-01", steps: 4 }])
+})
+
+test("merges Console and local activity without double-counting overlapping days", () => {
+  const merged = mergeActivityDays(
+    [{ date: "2026-11-24", steps: 20 }, { date: "2026-08-01", steps: 3 }],
+    [{ date: "2026-11-24", steps: 35 }, { date: "2026-11-25", steps: 8 }],
+  )
+  assert.deepEqual(merged, [
+    { date: "2026-08-01", steps: 3 },
+    { date: "2026-11-24", steps: 35 },
+    { date: "2026-11-25", steps: 8 },
+  ])
+})
+
+test("lays days out in a Sunday-first contribution grid with intensity levels", () => {
+  const days = fillDays(
+    [{ date: "2026-11-24", steps: 100 }, { date: "2026-11-25", steps: 25 }],
+    new Date(2026, 10, 23).getTime(),
+    new Date(2026, 10, 25, 12).getTime(),
+  )
+  const weeks = activityWeeks(days, (date) => new Intl.DateTimeFormat("en", { month: "short" }).format(date))
+  assert.equal(weeks.length, 1)
+  assert.equal(weeks[0]!.month, "Nov")
+  assert.equal(weeks[0]!.days[0]!.date, "2026-11-22")
+  assert.equal(weeks[0]!.days[0]!.outside, true)
+  assert.equal(weeks[0]!.days[2]!.steps, 100)
+  assert.equal(weeks[0]!.days[2]!.level, 4)
+  assert.equal(weeks[0]!.days[3]!.level, 1)
+  assert.equal(weeks[0]!.days[1]!.steps, 0)
+  assert.equal(weeks[0]!.days[1]!.level, 0)
+  assert.equal(weeks[0]!.days[1]!.outside, undefined)
+  assert.equal(weeks[0]!.days[4]!.outside, true)
+})
+
+test("a local year fills 52 whole contribution weeks, including months without activity", () => {
+  const days = fillUtcDays(
+    [{ date: "2026-11-24", steps: 10 }],
+    Date.parse("2025-11-30T00:00:00Z"),
+    Date.parse("2026-11-28T23:00:00Z"),
+    370,
+  )
+  const weeks = activityWeeks(days, (date) => new Intl.DateTimeFormat("en", { month: "short" }).format(date))
+  assert.equal(days.length, 364)
+  assert.equal(weeks.length, 52)
+  assert.equal(weeks[0]!.days.every((day) => !day.outside), true)
+  assert.equal(weeks[weeks.length - 1]!.days.every((day) => !day.outside), true)
+  assert.equal(weeks[0]!.month, "Nov")
+  assert.equal(weeks.slice(-5).some((week) => week.month === "Nov"), true)
+  assert.equal(weeks.flatMap((week) => week.days).find((day) => day.steps > 0)?.date, "2026-11-24")
+})
+
+test("a Sunday-only trailing week is hidden so the grid has no lone square", () => {
+  const days = fillUtcDays(
+    [{ date: "2026-11-29", steps: 12 }],
+    Date.parse("2026-11-22T00:00:00Z"),
+    Date.parse("2026-11-29T12:00:00Z"),
+    370,
+  )
+  const weeks = activityWeeks(days, (date) => new Intl.DateTimeFormat("en", { month: "short" }).format(date))
+  assert.equal(weeks.length, 2)
+  assert.equal(weeks[1]!.days.every((day) => day.outside), true)
+  assert.equal(weeks[1]!.days[0]!.steps, 12)
 })
 
 test("does not warn from the first sliver of a window", () => {

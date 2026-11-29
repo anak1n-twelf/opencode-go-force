@@ -3,9 +3,21 @@ import type { SessionStatsInfo, SessionStatsToolUsage, UsageLimitsBudget } from 
 import { createEffect, createMemo, createSignal, For, on, onCleanup, Show, type JSX } from "solid-js"
 import type definition from "./gui"
 import { Ring } from "./chip"
-import { duration, fillDays, rangeBounds, tightest, totalTokens, viewWindows, type Range, type WindowView } from "./model"
+import {
+  activityWeeks,
+  duration,
+  fillUtcDays,
+  mergeActivityDays,
+  rangeBounds,
+  tightest,
+  viewWindows,
+  type ActivityWeek,
+  type Range,
+  type WindowView,
+} from "./model"
 import { FAST, hold, limitsFor } from "./store"
-import { groupModels, OPENCODE, variantSummary } from "./report-model"
+import { groupModels, modelUsageTokens, OPENCODE, sortModelsByUsage, variantSummary } from "./report-model"
+import { consoleIpc, parseExport, utcDays, type ConsoleStatus } from "./console"
 
 type Ctx = ReturnType<typeof usePlugin<typeof definition>>
 
@@ -83,9 +95,85 @@ export function UsagePanel(props: PanelProps) {
     }),
   )
 
+  // Activity covers a year: Console supplies every device for its 90-day export, local stats fill the rest.
+  // Both use UTC day keys so overlapping days can be merged without double-counting this PC.
+  const consoleApi = ctx.main(consoleIpc(ctx.id))
+  const [consoleStatus, setConsoleStatus] = createSignal<ConsoleStatus>()
+  const [consoleActivity, setConsoleActivity] = createSignal<{ date: string; steps: number }[]>()
+  const [consoleTick, setConsoleTick] = createSignal(0)
+  void consoleApi
+    .status()
+    .then(setConsoleStatus)
+    .catch(() => setConsoleStatus({ connected: false, secure: false }))
+  createEffect(
+    on([() => consoleStatus()?.connected, consoleTick], ([connected, tick], previous) => {
+      if (!connected) {
+        setConsoleActivity(undefined)
+        return
+      }
+      const controller = new AbortController()
+      onCleanup(() => controller.abort())
+      const refresh = !!previous && previous[1] !== tick
+      const request = refresh && consoleStatus()?.supportsRefresh
+        ? consoleApi.refreshUsage("90d", { signal: controller.signal })
+        : consoleApi.exportUsage("90d", { signal: controller.signal })
+      void request.then((result) => {
+        if (controller.signal.aborted) return
+        if (!result.ok || result.csv === undefined) {
+          if (result.error === "disconnected" || result.error === "unauthorized" || result.error === "forbidden") {
+            setConsoleActivity(undefined)
+            if (result.error !== "disconnected") void consoleApi.status().then(setConsoleStatus).catch(() => {})
+          }
+          return
+        }
+        const days = utcDays("90d", result.updatedAt ?? Date.now())
+        const counts = new Map(days.map((date) => [date, 0]))
+        for (const row of parseExport(result.csv)) {
+          if (counts.has(row.day)) counts.set(row.day, (counts.get(row.day) ?? 0) + row.requests)
+        }
+        setConsoleActivity(days.map((date) => ({ date, steps: counts.get(date) ?? 0 })))
+      }).catch(() => {})
+    }),
+  )
+
+  const [yearStats, setYearStats] = createSignal<SessionStatsInfo>()
+  const [yearTick, setYearTick] = createSignal(0)
+  const yearBounds = () => {
+    const to = Date.now()
+    const from = new Date(to)
+    from.setUTCHours(0, 0, 0, 0)
+    // Start on Sunday 52 weeks back, so the graph never opens with a lonely partial week.
+    from.setUTCDate(from.getUTCDate() - from.getUTCDay() - 51 * 7)
+    return { from: from.getTime(), to }
+  }
+  createEffect(() => {
+    yearTick()
+    const controller = new AbortController()
+    onCleanup(() => controller.abort())
+    const { from, to } = yearBounds()
+    void props.session.server.client.experimental.session
+      .stats(
+        { from, to, timezone: "UTC", tools: "none" },
+        { signal: controller.signal },
+      )
+      .then((value) => {
+        if (!controller.signal.aborted) setYearStats(value)
+      })
+      .catch(() => {})
+  })
+  const heatDays = createMemo(() => {
+    const { from, to } = yearBounds()
+    return fillUtcDays(mergeActivityDays(yearStats()?.activity ?? [], consoleActivity()), from, to, 370)
+  })
+  const weeks = createMemo(() =>
+    activityWeeks(heatDays(), (date) => new Intl.DateTimeFormat(ctx.locale.locale(), { month: "short" }).format(date)),
+  )
+
   const refresh = () => {
     void entry().refresh()
     setStatsTick((value) => value + 1)
+    setYearTick((value) => value + 1)
+    if (consoleStatus()?.connected) setConsoleTick((value) => value + 1)
   }
   const updated = () => {
     const at = state().updatedAt
@@ -221,8 +309,20 @@ export function UsagePanel(props: PanelProps) {
         >
           <Show when={stats()} fallback={<p class="gu-muted">{statsError() ? ctx.t("stats.error") : ctx.t("loading")}</p>}>
             {(value) => (
-              <Show when={value().steps > 0 || value().prompts > 0} fallback={<p class="gu-muted">{ctx.t("stats.empty")}</p>}>
-                <Details ctx={ctx} stats={value()} range={range()} modelName={modelName} providerName={providerName} />
+              <Show
+                when={value().steps > 0 || value().prompts > 0 || weeks().length > 0}
+                fallback={<p class="gu-muted">{ctx.t("stats.empty")}</p>}
+              >
+                <Details
+                  ctx={ctx}
+                  stats={value()}
+                  range={range()}
+                  weeks={weeks()}
+                  hasConsole={consoleActivity() !== undefined}
+                  consoleConnected={consoleStatus()?.connected === true}
+                  modelName={modelName}
+                  providerName={providerName}
+                />
               </Show>
             )}
           </Show>
@@ -336,6 +436,9 @@ function Details(props: {
   ctx: Ctx
   stats: SessionStatsInfo
   range: Range
+  weeks: ActivityWeek[]
+  hasConsole: boolean
+  consoleConnected: boolean
   modelName: (provider: string, id: string) => string
   providerName: (id: string) => string
 }) {
@@ -347,13 +450,25 @@ function Details(props: {
     new Intl.NumberFormat(ctx.locale.locale(), { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(value)
   const s = () => props.stats
   const fresh = () => s().tokens.input + s().tokens.output + s().tokens.reasoning
-  const days = createMemo(() => fillDays(s().activity, s().range.from, s().range.to))
-  const peak = () => Math.max(1, ...days().map((day) => day.steps))
   const dayLabel = (date: string) =>
     new Intl.DateTimeFormat(ctx.locale.locale(), { weekday: "short", day: "numeric", month: "short" }).format(new Date(`${date}T12:00:00`))
+  const heatTotal = () => props.weeks.reduce((sum, week) => sum + week.days.reduce((n, day) => n + day.steps, 0), 0)
+  const firstActive = () => {
+    for (const week of props.weeks) {
+      for (const day of week.days) if (day.steps > 0) return day.date
+    }
+    return undefined
+  }
+  const firstActiveLabel = () => {
+    const date = firstActive()
+    if (!date) return ""
+    return new Intl.DateTimeFormat(ctx.locale.locale(), { day: "numeric", month: "short", year: "numeric" }).format(
+      new Date(`${date}T12:00:00`),
+    )
+  }
   // One row per model: the server splits a model by provider and variant.
-  const models = createMemo(() => groupModels(s().models).sort((a, b) => b.steps - a.steps))
-  const modelPeak = () => Math.max(1, ...models().map((model) => model.steps))
+  const models = createMemo(() => sortModelsByUsage(groupModels(s().models)))
+  const modelPeak = () => Math.max(1, ...models().map(modelUsageTokens))
   const tools = createMemo<SessionStatsToolUsage[]>(() => {
     const value = s().tools
     return value.mode === "detail" ? [...value.usage].sort((a, b) => b.calls - a.calls).slice(0, 6) : []
@@ -404,20 +519,61 @@ function Details(props: {
         </p>
       </Show>
 
-      <Show when={props.range !== "today" && days().length > 1}>
+      <Show when={props.weeks.length > 0}>
         <div class="gu-block">
-          <h3>{ctx.t("section.activity")}</h3>
-          <div class="gu-activity" data-count={days().length}>
-            <For each={days()}>
-              {(day) => (
-                <span
-                  class="gu-activity-bar"
-                  data-empty={day.steps === 0 ? "" : undefined}
-                  style={{ height: `${Math.max(day.steps > 0 ? 8 : 3, (day.steps / peak()) * 100)}%` }}
-                  title={ctx.plural("activity.steps", day.steps, { date: dayLabel(day.date) })}
-                />
-              )}
-            </For>
+          <h3>
+            {ctx.t("section.activity")}
+            <em class="gu-activity-total">{ctx.plural("activity.total", heatTotal())}</em>
+          </h3>
+          <div class="gu-heatmap" style={{ "--gu-weeks": String(props.weeks.length) } as JSX.CSSProperties}>
+            <div class="gu-heatmap-months" aria-hidden="true">
+              <For each={props.weeks}>{(week) => <span>{week.month ?? ""}</span>}</For>
+            </div>
+            <div class="gu-heatmap-body">
+              <div class="gu-heatmap-days" aria-hidden="true">
+                <For each={["", ctx.t("activity.mon"), "", ctx.t("activity.wed"), "", ctx.t("activity.fri"), ""]}>
+                  {(label) => <span>{label}</span>}
+                </For>
+              </div>
+              <div class="gu-heatmap-grid" role="img" aria-label={ctx.plural("activity.total", heatTotal())}>
+                <For each={props.weeks}>
+                  {(week) => (
+                    <div class="gu-heatmap-week">
+                      <For each={week.days}>
+                        {(day) => (
+                          <span
+                            class="gu-heatmap-cell"
+                            data-level={day.level}
+                            data-outside={day.outside ? "" : undefined}
+                            title={day.outside ? undefined : ctx.plural("activity.steps", day.steps, { date: dayLabel(day.date) })}
+                          />
+                        )}
+                      </For>
+                    </div>
+                  )}
+                </For>
+              </div>
+            </div>
+            <div class="gu-heatmap-footer">
+              <Show
+                when={props.consoleConnected}
+                fallback={
+                  <button type="button" class="gu-heatmap-connect" onClick={() => ctx.layout.settings(ctx.id)}>
+                    {ctx.t("activity.connectConsole")}
+                  </button>
+                }
+              >
+                <span class="gu-heatmap-source">
+                  {ctx.t(props.hasConsole ? "activity.sourceBoth" : "activity.sourceLocal")}
+                  <Show when={firstActive()}> · {ctx.t("activity.from", { date: firstActiveLabel() })}</Show>
+                </span>
+              </Show>
+              <div class="gu-heatmap-legend">
+                <span>{ctx.t("activity.less")}</span>
+                <For each={[0, 1, 2, 3, 4] as const}>{(level) => <i data-level={level} />}</For>
+                <span>{ctx.t("activity.more")}</span>
+              </div>
+            </div>
           </div>
         </div>
       </Show>
@@ -459,10 +615,10 @@ function Details(props: {
                       {props.modelName(model.providerID, model.id)}
                       <em>{model.providerIDs.map(props.providerName).join(" · ")}</em>
                     </span>
-                    <span class="gu-row-value">{compact(totalTokens(model.tokens) - model.tokens.cache.read)}</span>
+                    <span class="gu-row-value">{compact(modelUsageTokens(model))}</span>
                   </div>
                   <div class="gu-mini">
-                    <span style={{ width: `${(model.steps / modelPeak()) * 100}%` }} />
+                    <span style={{ width: `${(modelUsageTokens(model) / modelPeak()) * 100}%` }} />
                   </div>
                   <span class="gu-row-meta">
                     {ctx.plural("model.steps", model.steps)}
