@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## Unreleased
 
+### Fixed
+
+- The usage chart's crosshair and tooltip now follow the pointer. Hovering measured the hit rectangle, which
+  already starts at the left padding, and then subtracted that padding again, so the highlighted point sat 48px
+  behind the cursor.
+
 ## 0.3.0 - 2026-11-27
 
 ### Added

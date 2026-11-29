@@ -5,6 +5,7 @@ import {
   buckets,
   cacheSavings,
   chargedValuation,
+  chartIndex,
   groupModels,
   listValuation,
   listValue,
@@ -20,6 +21,19 @@ import { exportToStats, parseExport, utcDays } from "../src/console.ts"
 const tokens = (input: number, output = 0, read = 0) => ({ input, output, reasoning: 0, cache: { read, write: 0 } })
 const day = (models: { providerID: string; id: string; input: number }[]) =>
   ({ models: models.map((m) => ({ model: { providerID: m.providerID, id: m.id }, steps: 1, tokens: tokens(m.input), cost: 0 })) }) as unknown as SessionStatsInfo
+
+test("maps a pointer's SVG x to the nearest point, clamped to the plot", () => {
+  const left = 48
+  const width = 400
+  assert.equal(chartIndex(left, left, width, 5), 0)
+  assert.equal(chartIndex(left + width / 2, left, width, 5), 2)
+  assert.equal(chartIndex(left + width, left, width, 5), 4)
+  assert.equal(chartIndex(left + width * 0.625, left, width, 5), 3)
+  assert.equal(chartIndex(left - 20, left, width, 5), 0)
+  assert.equal(chartIndex(left + width + 20, left, width, 5), 4)
+  assert.equal(chartIndex(left, left, width, 1), 0)
+  assert.equal(chartIndex(left, left, 0, 5), 0)
+})
 
 test("splits ranges into hourly or daily buckets ending now", () => {
   const now = new Date(2026, 10, 25, 15, 30).getTime()

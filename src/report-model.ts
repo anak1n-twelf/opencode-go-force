@@ -312,3 +312,10 @@ export function niceTicks(max: number, count = 3) {
   for (let value = 0; value <= top + step / 2; value += step) ticks.push(value)
   return { max: top, ticks }
 }
+
+/** Nearest data point for a pointer x in the SVG's own pixel space, clamped inside the plot. */
+export function chartIndex(px: number, left: number, width: number, count: number) {
+  if (count <= 1 || width <= 0) return 0
+  const index = Math.round(((px - left) / width) * (count - 1))
+  return Math.min(count - 1, Math.max(0, index))
+}

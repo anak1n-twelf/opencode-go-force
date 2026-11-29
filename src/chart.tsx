@@ -1,5 +1,5 @@
 import { createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js"
-import { monotonePath, niceTicks } from "./report-model"
+import { chartIndex, monotonePath, niceTicks } from "./report-model"
 
 export interface ChartSeries {
   readonly key: string
@@ -54,11 +54,9 @@ export function AreaChart(props: {
 
   const [hover, setHover] = createSignal<number>()
   const onMove = (event: PointerEvent) => {
-    const rect = (event.currentTarget as SVGElement).getBoundingClientRect()
-    const px = event.clientX - rect.left
-    if (count() <= 1) return setHover(0)
-    const index = Math.round(((px - PAD.left) / plotW()) * (count() - 1))
-    setHover(Math.min(count() - 1, Math.max(0, index)))
+    // The hit rect already starts at PAD.left: measure the SVG, the space x() and the tooltip use.
+    const rect = (event.currentTarget as SVGRectElement).ownerSVGElement!.getBoundingClientRect()
+    setHover(chartIndex(event.clientX - rect.left, PAD.left, plotW(), count()))
   }
   const tipLeft = () => {
     const index = hover()
