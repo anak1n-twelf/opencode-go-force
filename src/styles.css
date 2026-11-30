@@ -1116,22 +1116,21 @@
 }
 
 .gr-top {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
-  padding: 22px 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  /* The chart card ends on its axis labels, so the next section can start right below it. */
+  padding: 22px 0 0;
   transition: opacity 0.2s ease;
+}
+
+/* Totals belongs to the chart above: keep the seam tight instead of a full section gap. */
+.gr-top + .gr-section {
+  padding-top: 10px;
 }
 
 .gr-top[data-loading] {
   opacity: 0.45;
-}
-
-@container (min-width: 720px) {
-  .gr-top {
-    grid-template-columns: minmax(220px, 0.8fr) minmax(0, 2fr);
-    gap: 32px;
-  }
 }
 
 .gr-big {
@@ -1149,21 +1148,39 @@
   color: var(--gu-muted);
 }
 
-.gr-providers {
+/* Chart header: the title on the left, the series keys on the right. */
+.gr-chart-head {
   display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin-top: 22px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 24px;
+  margin-bottom: 10px;
 }
 
-.gr-provider-head {
+.gr-chart-head .gr-h2 {
+  margin: 0;
+}
+
+.gr-providers {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 4px 18px;
   min-width: 0;
 }
 
-.gr-provider-head i {
+.gr-provider {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--gu-muted);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.gr-provider i {
   flex: none;
   width: 8px;
   height: 8px;
@@ -1173,24 +1190,8 @@
 .gr-provider-name {
   min-width: 0;
   overflow: hidden;
-  font-size: 14px;
-  font-weight: 530;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.gr-provider-head b {
-  margin-inline-start: auto;
-  font-weight: 560;
-  font-variant-numeric: tabular-nums;
-}
-
-.gr-provider-meta {
-  display: block;
-  margin: 2px 0 0 16px;
-  color: var(--gu-muted);
-  font-size: 12px;
-  line-height: 18px;
 }
 
 .gr-chart-card {
@@ -1226,6 +1227,8 @@
   position: relative;
   width: 100%;
   min-width: 0;
+  /* Full-width now: grow with the report so the line does not flatten into a strip. */
+  height: clamp(240px, 30cqw, 320px);
 }
 
 .gu-chart svg {

@@ -27,10 +27,16 @@ export function AreaChart(props: {
 }) {
   let box: HTMLDivElement | undefined
   const [width, setWidth] = createSignal(600)
-  const height = () => props.height ?? 240
+  const [boxHeight, setBoxHeight] = createSignal(0)
+  // Without an explicit height the chart fills the box, which the stylesheet sizes from the report's width.
+  const height = () => props.height ?? (boxHeight() || 240)
   onMount(() => {
     if (!box) return
-    const observer = new ResizeObserver(([entry]) => entry && setWidth(Math.max(120, entry.contentRect.width)))
+    const observer = new ResizeObserver(([entry]) => {
+      if (!entry) return
+      setWidth(Math.max(120, entry.contentRect.width))
+      setBoxHeight(entry.contentRect.height)
+    })
     observer.observe(box)
     onCleanup(() => observer.disconnect())
   })

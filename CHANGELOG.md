@@ -13,6 +13,12 @@ All notable changes to this project are documented here. The format follows
 - Compact model rows sort by the tokens actually used in the period, not by step count; reused cache reads do not
   count as usage.
 
+### Changed
+
+- The report's top is one full-width chart: the headline and the series legend sit above it, so the empty column beside the
+  graph is gone. The chart grows with the report's width, **Totals** follows it directly, and the legend no longer repeats
+  the headline total, the single-provider 100% share or the value shown in Totals.
+
 ### Fixed
 
 - The usage chart's crosshair and tooltip now follow the pointer. Hovering measured the hit rectangle, which

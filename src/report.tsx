@@ -17,7 +17,6 @@ import {
   processed,
   providerSeries,
   OPENCODE,
-  providerKey,
   totals,
   variantSummary,
   type Metric,
@@ -235,19 +234,6 @@ export function UsageReport() {
       values: item.values,
     })),
   )
-  const providerTotals = createMemo(() => {
-    const byProvider = new Map<string, { tokens: number; value: number; steps: number }>()
-    for (const usage of whole()?.models ?? []) {
-      const key = providerKey(usage.model.providerID)
-      const entry = byProvider.get(key) ?? { tokens: 0, value: 0, steps: 0 }
-      entry.tokens += processed(usage.tokens)
-      entry.value += measure(usage, "cost", valuation())
-      entry.steps += usage.steps
-      byProvider.set(key, entry)
-    }
-    return [...byProvider].sort((a, b) => b[1].tokens - a[1].tokens)
-  })
-
   const locale = () => ctx.locale.locale()
   const compact = (value: number) => new Intl.NumberFormat(locale(), { notation: "compact", maximumFractionDigits: value >= 1e9 ? 2 : 1 }).format(value)
   const whole0 = (value: number) => new Intl.NumberFormat(locale()).format(value)
@@ -533,32 +519,29 @@ export function UsageReport() {
                   {ctx.plural("report.requests", whole()?.steps ?? 0)} · {ctx.plural("report.people", whole()?.sessions ?? 0)}
                 </Show>
               </span>
-              <div class="gr-providers">
-                <For each={providerTotals()}>
-                  {([key, entry]) => (
-                    <div class="gr-provider">
-                      <div class="gr-provider-head">
-                        <i style={{ background: colorFor(chartSeries().some((item) => item.key === key) ? key : "other") }} />
-                        <span class="gr-provider-name">{providerName(key)}</span>
-                        <b>{metric() === "cost" ? money(entry.value) : compact(entry.tokens)}</b>
-                      </div>
-                      <span class="gr-provider-meta">
-                        {ctx.t("report.share", { share: percent(sum().processed ? (entry.tokens / sum().processed) * 100 : 0) })}
-                        {" · "}
-                        {metric() === "cost" ? compact(entry.tokens) : money(entry.value)}
-                      </span>
-                    </div>
-                  )}
-                </For>
-              </div>
             </div>
             <div class="gr-chart-card">
-              <h2 class="gr-h2">
-                {/* The Console export carries what was charged, not a list-price estimate. */}
-                {source() === "console" && metric() === "cost"
-                  ? ctx.t("report.chart.charged.daily")
-                  : ctx.t(`report.chart.${metric()}.${hourly() ? "hourly" : "daily"}`)}
-              </h2>
+              <div class="gr-chart-head">
+                <h2 class="gr-h2">
+                  {/* The Console export carries what was charged, not a list-price estimate. */}
+                  {source() === "console" && metric() === "cost"
+                    ? ctx.t("report.chart.charged.daily")
+                    : ctx.t(`report.chart.${metric()}.${hourly() ? "hourly" : "daily"}`)}
+                </h2>
+                {/* The legend names the chart's own series, so it never repeats the headline total or the share below. */}
+                <Show when={chartSeries().length > 0}>
+                  <div class="gr-providers">
+                    <For each={chartSeries()}>
+                      {(series) => (
+                        <span class="gr-provider">
+                          <i style={{ background: series.color }} />
+                          <span class="gr-provider-name">{series.name}</span>
+                        </span>
+                      )}
+                    </For>
+                  </div>
+                </Show>
+              </div>
               <AreaChart
                 series={chartSeries()}
                 labels={starts().map((_, index) => bucketLabel(index))}
