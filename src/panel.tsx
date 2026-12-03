@@ -136,7 +136,7 @@ export function UsagePanel(props: PanelProps) {
     }),
   )
 
-  const [yearStats, setYearStats] = createSignal<SessionStatsInfo>()
+  const [yearActivity, setYearActivity] = createSignal<{ date: string; steps: number }[]>([])
   const [yearTick, setYearTick] = createSignal(0)
   const yearBounds = () => {
     const to = Date.now()
@@ -146,24 +146,36 @@ export function UsagePanel(props: PanelProps) {
     from.setUTCDate(from.getUTCDate() - from.getUTCDay() - 51 * 7)
     return { from: from.getTime(), to }
   }
+  // The year is read in quarter-sized windows: one request spanning a whole year can be refused or come back
+  // without its per-day activity, which left the graph empty while the 7- and 30-day ranges had data.
   createEffect(() => {
     yearTick()
     const controller = new AbortController()
     onCleanup(() => controller.abort())
     const { from, to } = yearBounds()
-    void props.session.server.client.experimental.session
-      .stats(
-        { from, to, timezone: "UTC", tools: "none" },
-        { signal: controller.signal },
-      )
-      .then((value) => {
-        if (!controller.signal.aborted) setYearStats(value)
-      })
-      .catch(() => {})
+    const step = 91 * 864e5
+    const windows: { from: number; to: number }[] = []
+    for (let start = from; start <= to; start += step) windows.push({ from: start, to: Math.min(start + step - 1, to) })
+    void Promise.all(
+      windows.map((window) =>
+        props.session.server.client.experimental.session
+          .stats({ from: window.from, to: window.to, timezone: "UTC", tools: "none" }, { signal: controller.signal })
+          .then((value) => value.activity)
+          .catch((error) => {
+            if (!controller.signal.aborted) console.warn("[go-usage] activity window failed", error)
+            return []
+          }),
+      ),
+    ).then((parts) => {
+      if (controller.signal.aborted) return
+      const days = new Map<string, number>()
+      for (const part of parts) for (const day of part) days.set(day.date, Math.max(days.get(day.date) ?? 0, day.steps))
+      setYearActivity([...days].map(([date, steps]) => ({ date, steps })))
+    })
   })
   const heatDays = createMemo(() => {
     const { from, to } = yearBounds()
-    return fillUtcDays(mergeActivityDays(yearStats()?.activity ?? [], consoleActivity()), from, to, 370)
+    return fillUtcDays(mergeActivityDays(yearActivity(), consoleActivity()), from, to, 370)
   })
   const weeks = createMemo(() =>
     activityWeeks(heatDays(), (date) => new Intl.DateTimeFormat(ctx.locale.locale(), { month: "short" }).format(date)),
